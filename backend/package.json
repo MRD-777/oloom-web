@@ -1,0 +1,1 @@
+{"dependencies":{"bcryptjs":"^2.4.3","cors":"^2.8.5","express":"^4.21.2","jsonwebtoken":"^9.0.2"},"description":"Backend for علوم متكاملة — registration, progress sync, points, referrals, daily rewards","engines":{"node":">=22"},"main":"server.js","name":"oloom-backend","scripts":{"dev":"node server.js","start":"node server.js"},"type":"commonjs","version":"1.0.0"}
