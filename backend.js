@@ -1,5 +1,7 @@
-/* علوم متكاملة — backend.js (v2)
+/* علوم متكاملة — backend.js (v3)
    ملف الربط بين الواجهة والباك اند. يُحمّل آخر حاجة قبل </body>.
+   v3: الدخول باليوزر نيم (الإيميل عند إنشاء الحساب فقط)، بلا دخول ضيف،
+   وكود المعلمة 2025 يُكتب في حقل اليوزر نيم نفسه في تبويب الدخول.
    - يعترض save(k,v) الأصلية: يحفظ محلياً كالعادة أولاً، وبعدين يزامن للسيرفر
      (debounced + queue في localStorage عند انقطاع النت وإعادة المحاولة تلقائياً).
    - لو السيرفر مش شغال، كل حاجة بتفضل شغالة أوفلاين زي ما هي — مفيش أي كسر.
@@ -175,7 +177,7 @@
     setToken(token);
     var localUser = null;
     try { localUser = lsGet("oloom_user", null); } catch (e) {}
-    var mergedUser = { role: user.role || "student", name: user.name, code: "", email: user.email, serverId: user.id, referral_code: user.referral_code };
+    var mergedUser = { role: user.role || "student", name: user.name, username: user.username || user.name, code: "", email: user.email, serverId: user.id, referral_code: user.referral_code };
     if (localUser && typeof localUser === "object") { mergedUser = Object.assign({}, localUser, mergedUser); }
     if (typeof origSave === "function") origSave("oloom_user", mergedUser);
     if (typeof window !== "undefined") window.user = mergedUser;
@@ -190,40 +192,72 @@
     });
   }
   function readCreds() {
-    var emailEl = document.getElementById("oloomEmail"), passEl = document.getElementById("oloomPassword");
-    var nameEl = document.getElementById("stuName");
+    function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
     return {
-      name: nameEl ? (nameEl.value || "").trim() : "",
-      email: emailEl ? (emailEl.value || "").trim() : "",
-      password: passEl ? passEl.value : "",
+      username: (val("oloomUsername") || "").trim(),
+      password: val("oloomPassword"),
+      regUsername: (val("oloomUsernameReg") || "").trim(),
+      email: (val("oloomEmailReg") || "").trim(),
+      regPassword: val("oloomPasswordReg"),
     };
   }
+  function setAuthBusy(b) {
+    ["oloomLoginBtn", "oloomRegisterBtn"].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.disabled = !!b;
+    });
+  }
+  /* تبويبا شاشة الدخول: "تسجيل الدخول" / "إنشاء حساب جديد" */
+  window.oloomSwitchTab = function (tab) {
+    ["login", "register"].forEach(function (t) {
+      var pane = document.getElementById("authPane-" + t);
+      if (pane) pane.style.display = (t === tab) ? "" : "none";
+      var btn = document.getElementById("authTab-" + t);
+      if (btn) btn.classList.toggle("cur", t === tab);
+    });
+    setMsg("oloomAuthMsg", "");
+  };
+  window.oloomTogglePw = function (inputId, btn) {
+    var el = document.getElementById(inputId);
+    if (!el) return;
+    el.type = (el.type === "password") ? "text" : "password";
+    if (btn) btn.textContent = (el.type === "password") ? "👁️" : "🙈";
+  };
   window.oloomRegister = function () {
     var c = readCreds();
     var ref = null; try { ref = localStorage.getItem(REF_KEY); } catch (e) {}
-    if (!c.name) { setMsg("oloomAuthMsg", '<div class="err">اكتب اسمك في خانة اسم اللاعب فوق الأول</div>'); return; }
-    if (!c.email || !c.password) { setMsg("oloomAuthMsg", '<div class="err">اكتب الإيميل والباسورد عشان نعمل الحساب</div>'); return; }
-    setMsg("oloomAuthMsg", "⏳ جاري إنشاء الحساب…");
-    api("/api/auth/register", { method: "POST", body: { name: c.name, email: c.email, password: c.password, referralCode: ref, deviceId: deviceId() } })
+    if (!c.regUsername || c.regUsername.length < 3 || c.regUsername.length > 20) { setMsg("oloomAuthMsg", '<div class="err">اختار يوزر نيم 3-20 حرف (حروف وأرقام و _ و -)</div>'); return; }
+    if (!c.email || c.email.indexOf("@") < 1) { setMsg("oloomAuthMsg", '<div class="err">اكتب إيميل صحيح عشان نعمل الحساب</div>'); return; }
+    if (!c.regPassword || c.regPassword.length < 6) { setMsg("oloomAuthMsg", '<div class="err">الباسورد لازم 6 حروف على الأقل</div>'); return; }
+    setMsg("oloomAuthMsg", "⏳ جاري إنشاء الحساب…"); setAuthBusy(true);
+    api("/api/auth/register", { method: "POST", body: { username: c.regUsername, email: c.email, password: c.regPassword, referralCode: ref, deviceId: deviceId() } })
       .then(function (res) {
+        setAuthBusy(false);
         if (!res || !res.ok) { setMsg("oloomAuthMsg", '<div class="err">' + (res && res.message ? res.message : "حصل خطأ — اتأكد إن السيرفر شغال") + "</div>"); return; }
         try { localStorage.removeItem(REF_KEY); } catch (e) {}
         setMsg("oloomAuthMsg", '<div class="ok">✅ اتعمل حسابك! أهلاً بيك 🎉' + (res.referral ? "<br>🎁 جاي بدعوة — كمّل أول درس وتاخد 50 نقطة" : "") + "</div>");
         afterAuth(res.token, res.user);
       })
-      .catch(function () { setMsg("oloomAuthMsg", '<div class="err">مش قادر أوصل للسيرفر — اتأكد إنه شغال على ' + API + "، أو كمّل كضيف أوفلاين</div>"); });
+      .catch(function () { setAuthBusy(false); setMsg("oloomAuthMsg", '<div class="err">مش قادر أوصل للسيرفر — اتأكد إنه شغال على ' + API + "</div>"); });
   };
   window.oloomLogin = function () {
     var c = readCreds();
-    if (!c.email || !c.password) { setMsg("oloomAuthMsg", '<div class="err">اكتب الإيميل والباسورد</div>'); return; }
-    setMsg("oloomAuthMsg", "⏳ جاري تسجيل الدخول…");
-    api("/api/auth/login", { method: "POST", body: { email: c.email, password: c.password } })
+    /* المعلمة: كود 2025 في حقل اليوزر نيم نفسه، من غير باسورد (نفس منطق teacherLogin الأصلي) */
+    var digits = c.username.replace(/[٠-٩]/g, function (d) { return "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]; });
+    if (digits === "2025") {
+      setMsg("oloomAuthMsg", '<div class="ok">👩‍🏫 أهلاً بالمعلمة! جاري فتح اللوحة…</div>');
+      if (typeof window.teacherLogin === "function") { try { window.teacherLogin("2025"); } catch (e) {} }
+      return;
+    }
+    if (!c.username || !c.password) { setMsg("oloomAuthMsg", '<div class="err">اكتب اليوزر نيم والباسورد</div>'); return; }
+    setMsg("oloomAuthMsg", "⏳ جاري تسجيل الدخول…"); setAuthBusy(true);
+    api("/api/auth/login", { method: "POST", body: { username: c.username, password: c.password } })
       .then(function (res) {
-        if (!res || !res.ok) { setMsg("oloomAuthMsg", '<div class="err">' + (res && res.message ? res.message : "الإيميل أو الباسورد غلط") + "</div>"); return; }
+        setAuthBusy(false);
+        if (!res || !res.ok) { setMsg("oloomAuthMsg", '<div class="err">' + (res && res.message ? res.message : "اليوزر نيم أو الباسورد غلط") + "</div>"); return; }
         setMsg("oloomAuthMsg", '<div class="ok">✅ أهلاً بيك تاني! جاري تحميل تقدمك…</div>');
         afterAuth(res.token, res.user);
       })
-      .catch(function () { setMsg("oloomAuthMsg", '<div class="err">مش قادر أوصل للسيرفر — اتأكد إنه شغال على ' + API + "</div>"); });
+      .catch(function () { setAuthBusy(false); setMsg("oloomAuthMsg", '<div class="err">مش قادر أوصل للسيرفر — اتأكد إنه شغال على ' + API + "</div>"); });
   };
   window.oloomLogoutServer = function () {
     setToken(null);
@@ -231,19 +265,12 @@
     if (window.logout) { try { window.logout(); } catch (e) {} }
   };
 
-  // ضيف أوفلاين: غلّف studentLogin الأصلية عشان لو فيه جلسة سيرفر قديمة تتزامن في الخلفية
-  if (typeof window.studentLogin === "function") {
-    var origStudentLogin = window.studentLogin;
-    window.studentLogin = function () {
-      var r = origStudentLogin.apply(this, arguments);
-      if (getToken()) { fullUpload().then(function () { return syncFromServer(); }).catch(function () {}); }
-      else {
-        var ref = null; try { ref = localStorage.getItem(REF_KEY); } catch (e) {}
-        if (ref) setMsg("loginMsg", '<div class="ok">🎁 جاي بدعوة (' + ref + ') — اعمل حساب بالإيميل والباسورد فوق عشان تاخد 50 نقطة بعد أول درس، بدل الدخول كضيف.</div>');
-      }
-      return r;
-    };
-  }
+  // v3: لا دخول ضيف — دوال studentLogin/teacherLogin الأصلية باقية في index.html
+  // للمنطق الداخلي فقط، ولا توجد لها واجهة. لو فيه لينك دعوة معلّق، وضّحه في شاشة الدخول.
+  (function () {
+    var ref = null; try { ref = localStorage.getItem(REF_KEY); } catch (e) {}
+    if (ref && !getToken()) setMsg("oloomAuthMsg", '<div class="ok">🎁 جاي بدعوة (' + ref + ') — اعمل حساب جديد باليوزر نيم والإيميل والباسورد، وكمّل أول درس عشان تاخد 50 نقطة.</div>');
+  })();
   if (typeof window.logout === "function") {
     var origLogout = window.logout;
     window.logout = function () { setToken(null); try { localStorage.removeItem(QUEUE_KEY); } catch (e) {} return origLogout.apply(this, arguments); };
@@ -255,7 +282,7 @@
     var box = document.getElementById("refBody");
     if (!box) return;
     if (!getToken()) {
-      box.innerHTML = '<div class="card">سجّل حساب بالإيميل والباسورد من شاشة الدخول الأول، وهيظهر لك هنا لينك الدعوة الخاص بيك.<br><span class="small">الدخول كضيف بيشتغل أوفلاين بس من غير دعوات ولا حفظ على السيرفر.</span></div>';
+      box.innerHTML = '<div class="card">سجّل حساب باليوزر نيم والباسورد من شاشة الدخول الأول، وهيظهر لك هنا لينك الدعوة الخاص بيك.<br><span class="small">الدعوات وحفظ التقدم على السيرفر بيحتاجوا حساب — من غير حساب مفيش دعوات.</span></div>';
       return;
     }
     api("/api/referral/me").then(function (res) {
@@ -291,7 +318,7 @@
   function renderTasks() {
     var el = document.getElementById("dailyTasksList");
     if (!el) return;
-    if (!getToken()) { el.innerHTML = "<p>سجّل حساب عشان المهام تتحسب على السيرفر — أو كمّلها أوفلاين عادي.</p>"; return; }
+    if (!getToken()) { el.innerHTML = "<p>سجّل حساب باليوزر نيم والباسورد عشان المهام تتحسب على السيرفر.</p>"; return; }
     api("/api/tasks").then(function (res) {
       if (!res || !res.ok) return;
       el.innerHTML = (res.tasks || []).map(function (t) {

@@ -694,7 +694,6 @@ section.screen>h2{display:block;text-align:center;background:linear-gradient(180
 #exBody h3,#pxBody h3{box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .pgin{animation:pgIn .32s ease-out}
 /* ===== V17b: LOGIN nickname field ===== */
-#stuName{text-align:center;font-weight:800}
 #hudNameChip{border-color:#3ddc84}
 /* ===== V17b: THE FIVE NEW GAMES ===== */
 .ghud{display:flex;gap:6px;justify-content:center;margin:0 0 12px;flex-wrap:wrap}
@@ -2083,30 +2082,41 @@ button.btn.small {
 </div>
 <div class="lg24card">
 <div class="loginsub" style="text-align:center;font-weight:700;color:#6a76ab">مادة العلوم المتكاملة — الصف الأول الثانوي<br>دروس بصور حقيقية • ألعاب تفاعلية • امتحانات معلمتك • تعريفات وركن علل</div>
-<h2>دخول الطالب (player)</h2>
-<p class="small">سمّي نفسك بنفسك: اكتبي اسمك أو اسم الشهرة اللي هتلعبي وتتعلمي بيه — هيظهر جنب نتيجتك. من غير كود ولا كلمة سر، دوسي «ابدأ الآن» على طول.</p>
-<label class="fl">اسم اللاعب 🎮</label>
-<input id="stuName" placeholder="اكتبي اسمك أو لقبك هنا" maxlength="24">
-<button class="btn start24" onclick="studentLogin()">▶ ابدأ الآن</button>
-<div id="loginMsg"></div>
-<!-- v2: حساب على السيرفر (تسجيل/دخول) — اختياري، الدخول كضيف يفضل شغال أوفلاين -->
-<div class="card" id="accountBox" style="margin-top:12px">
-<h3>🔐 حسابي على السيرفر (حفظ التقدم + دعوات)</h3>
-<p class="small">اعمل حساب بالإيميل والباسورد عشان تقدمك ونجومك ونقاطك يتحفظوا على السيرفر وتقدر تفتحهم من أي جهاز، وتاخد لينك دعوة. من غير حساب، الدخول كضيف بالاسم بس بيشتغل أوفلاين عادي.</p>
-<label class="fl">الإيميل 📧</label>
-<input id="oloomEmail" type="email" placeholder="example@mail.com" autocomplete="email">
+<h2>حسابك في المنصة 🔐</h2>
+<p class="small">تقدّمك ونجومك ونقاطك بيتحفظوا على حسابك، وتقدر تفتحهم من أي جهاز، وتاخد لينك دعوة لأصحابك.</p>
+<div class="authtabs">
+<button class="authtab cur" id="authTab-login" onclick="oloomSwitchTab('login')">تسجيل الدخول</button>
+<button class="authtab" id="authTab-register" onclick="oloomSwitchTab('register')">إنشاء حساب جديد</button>
+</div>
+<div id="authPane-login">
+<label class="fl">اليوزر نيم 👤</label>
+<input id="oloomUsername" placeholder="اكتب اليوزر نيم بتاعك" maxlength="20" autocomplete="username">
 <label class="fl">الباسورد 🔑</label>
-<input id="oloomPassword" type="password" placeholder="6 حروف على الأقل" autocomplete="current-password">
-<button class="btn" onclick="oloomRegister()">✨ إنشاء حساب جديد</button>
-<button class="btn alt" onclick="oloomLogin()">🔑 تسجيل الدخول لحسابي</button>
+<div class="pwrow"><input id="oloomPassword" type="password" placeholder="اكتب الباسورد" autocomplete="current-password"><button type="button" class="pw-toggle" onclick="oloomTogglePw('oloomPassword',this)" aria-label="إظهار الباسورد">👁️</button></div>
+<button class="btn start24" id="oloomLoginBtn" onclick="oloomLogin()">🔑 تسجيل الدخول</button>
+<p class="small" style="text-align:center">المعلمة: اكتبي كود <b>2025</b> في خانة اليوزر نيم ودوسي دخول — من غير باسورد.</p>
+</div>
+<div id="authPane-register" style="display:none">
+<label class="fl">اليوزر نيم 👤</label>
+<input id="oloomUsernameReg" placeholder="اختار يوزر نيم 3-20 حرف" maxlength="20" autocomplete="username">
+<label class="fl">الإيميل 📧</label>
+<input id="oloomEmailReg" type="email" placeholder="example@mail.com" autocomplete="email">
+<label class="fl">الباسورد 🔑</label>
+<div class="pwrow"><input id="oloomPasswordReg" type="password" placeholder="6 حروف على الأقل" autocomplete="new-password"><button type="button" class="pw-toggle" onclick="oloomTogglePw('oloomPasswordReg',this)" aria-label="إظهار الباسورد">👁️</button></div>
+<button class="btn start24" id="oloomRegisterBtn" onclick="oloomRegister()">✨ إنشاء حساب جديد</button>
+</div>
 <div id="oloomAuthMsg"></div>
 <div class="small" id="oloomSyncStatus">📴 أوفلاين — التقدم محفوظ على جهازك</div>
-</div>
-<div class="loginsep">— أو —</div>
-<h2>دخول المعلمة</h2>
-<label class="fl">كود المعلمة</label>
-<input id="teaCode" inputmode="numeric" type="password" placeholder="الكود الخاص بالمعلمة">
-<button class="btn alt" onclick="teacherLogin()">دخول المعلمة</button>
+<style id="v3-login">
+#scr-login .authtabs{display:flex;gap:8px;margin:10px 0 14px}
+#scr-login .authtab{flex:1;padding:12px 6px;border-radius:14px;border:2.5px solid #d5e0f0;background:#fff;color:#40506b;font-weight:900;font-size:16px;font-family:inherit;cursor:pointer}
+#scr-login .authtab.cur{background:linear-gradient(180deg,#ffc93c,#fb8500);border-color:#a35b00;color:#4a2c00;box-shadow:0 4px 0 #a35b00}
+#scr-login .pwrow{display:flex;gap:8px;align-items:stretch}
+#scr-login .pwrow input{flex:1}
+#scr-login .pw-toggle{flex:0 0 52px;margin:4px 0 10px;border:2.5px solid #d5e0f0;border-radius:14px;background:#fff;font-size:18px;cursor:pointer;font-family:inherit}
+#scr-login .btn:disabled,#scr-login .authtab:disabled{opacity:.55;cursor:default}
+#scr-login .lg24card input{font-size:17px;padding:13px 14px}
+</style>
 </div>
 </div>
 </section>
@@ -2793,7 +2803,7 @@ function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"
 function show(id){var ss=document.querySelectorAll(".screen");for(var i=0;i<ss.length;i++)ss[i].classList.remove("on");$(id).classList.add("on");window.scrollTo(0,0);$("logoutBtn").style.display=load("oloom_user",null)?"block":"none";}
 var user=load("oloom_user",null);
 function studentLogin(){user={role:"student",name:"",code:""};save("oloom_user",user);enterHome();}
-function teacherLogin(){var c=normDigits($("teaCode").value);if(c==="2025"){user={role:"teacher",name:"المعلمة",code:"2025"};save("oloom_user",user);openTeacher();}else{$("teaCode").value="";alert("كود المعلمة غير صحيح — تأكدي من كتابة الأرقام صح");}}
+function teacherLogin(code){var el=$("teaCode");var raw=(code!=null&&code!=="")?code:(el?el.value:"");var c=normDigits(raw);if(c==="2025"){user={role:"teacher",name:"المعلمة",code:"2025"};save("oloom_user",user);openTeacher();}else{if(el)el.value="";alert("كود المعلمة غير صحيح — تأكدي من كتابة الأرقام صح");}}
 function enterHome(){$("hello").textContent="أهلًا "+(user&&user.name?user.name:"بيكِ");show("scr-home");}
 function logout(){localStorage.removeItem("oloom_user");user=null;show("scr-login");}
 function openTeacher(){renderTeacherExams();renderTeacher();show("scr-teacher");}

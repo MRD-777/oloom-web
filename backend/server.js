@@ -1,5 +1,5 @@
 "use strict";
-/* علوم متكاملة — الباك اند v1
+/* علوم متكاملة — الباك اند v3 (الدخول باليوزر نيم؛ الإيميل عند إنشاء الحساب فقط)
    تشغيل:  cd backend && npm install && node server.js   (الافتراضي http://localhost:3000)
    السيرفر بيخدم الـ API على /api/* وبيخدم الواجهة الثابتة (index.html / lab.html / backend.js)
    من مجلد المشروع نفسه، فممكن تفتح http://localhost:3000/ على طول من غير سيرفر تاني.
@@ -26,6 +26,11 @@ function authRateLimit(req, res, next) {
   next();
 }
 function isEmail(s) { return typeof s === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim()); }
+/* v3: اليوزر نيم 3-20 حرف — حروف عربية أو لاتينية وأرقام و _ و - */
+function isUsername(s) {
+  return typeof s === "string" && (s = s.trim()).length >= 3 && s.length <= 20 &&
+    /^[\u0600-\u06FFa-zA-Z0-9_\-]+$/.test(s);
+}
 function normCode(s) { return String(s || "").trim().toUpperCase().replace(/\s+/g, ""); }
 
 /* ---------- مكافأة الدعوة: تُدفع مرة واحدة بعد أول درس مكتمل ---------- */
@@ -43,19 +48,25 @@ function tryPayReferralReward(userId) {
   return { paid: true, inviter_points: inviterPoints, invitee_points: inviteePoints, inviter_id: ref.inviter_id };
 }
 
-app.get("/api/health", (req, res) => res.json({ ok: true, service: "oloom-backend", version: "1.0.0", time: new Date().toISOString() }));
+app.get("/api/health", (req, res) => res.json({ ok: true, service: "oloom-backend", version: "3.0.0", time: new Date().toISOString() }));
 
 /* ---------- التسجيل والدخول ---------- */
 app.post("/api/auth/register", authRateLimit, (req, res) => {
-  const name = String(req.body.name || "").trim();
+  /* v3: التسجيل باليوزر نيم + إيميل + باسورد. الاسم المعروض = اليوزر نيم.
+     (حقل name القديم مقبول كبديل لليوزر نيم لتوافق العملاء القدامى فقط.) */
+  const username = String(req.body.username || req.body.name || "").trim();
+  const name = username;
   const email = String(req.body.email || "").trim().toLowerCase();
   const password = String(req.body.password || "");
   const referralCode = normCode(req.body.referralCode || req.body.ref || req.query.ref || "");
   const deviceId = String(req.body.deviceId || "").trim() || null;
   const teacherCode = String(req.body.teacherCode || "").trim();
-  if (name.length < 2) return res.status(400).json({ ok: false, error: "bad_name", message: "اكتب اسمك (حرفين على الأقل)" });
+  if (!isUsername(username)) return res.status(400).json({ ok: false, error: "bad_username", message: "اليوزر نيم لازم 3-20 حرف (حروف وأرقام و _ و -)" });
   if (!isEmail(email)) return res.status(400).json({ ok: false, error: "bad_email", message: "الإيميل مش صحيح" });
   if (password.length < 6) return res.status(400).json({ ok: false, error: "bad_password", message: "الباسورد لازم 6 حروف على الأقل" });
+  if (db.prepare("SELECT id FROM users WHERE LOWER(username) = LOWER(?)").get(username)) {
+    return res.status(409).json({ ok: false, error: "username_exists", message: "اليوزر نيم ده مستخدم قبل كده — جرّب واحد تاني" });
+  }
   if (db.prepare("SELECT id FROM users WHERE email = ?").get(email)) {
     return res.status(409).json({ ok: false, error: "email_exists", message: "الإيميل ده مسجل قبل كده — جرّب تسجيل الدخول" });
   }
@@ -72,8 +83,8 @@ app.post("/api/auth/register", authRateLimit, (req, res) => {
   const role = teacherCode === "2025" ? "teacher" : "student";
   const code = uniqueReferralCode();
   const info = db.prepare(
-    "INSERT INTO users (name, email, password_hash, role, referral_code, referred_by, device_id) VALUES (?,?,?,?,?,?,?)"
-  ).run(name, email, hashPassword(password), role, code, inviter ? inviter.id : null, deviceId);
+    "INSERT INTO users (username, name, email, password_hash, role, referral_code, referred_by, device_id) VALUES (?,?,?,?,?,?,?,?)"
+  ).run(username, name, email, hashPassword(password), role, code, inviter ? inviter.id : null, deviceId);
   const user = db.prepare("SELECT * FROM users WHERE id = ?").get(info.lastInsertRowid);
   if (inviter) {
     db.prepare("INSERT OR IGNORE INTO referrals (inviter_id, invitee_id) VALUES (?,?)").run(inviter.id, user.id);
@@ -87,11 +98,19 @@ app.post("/api/auth/register", authRateLimit, (req, res) => {
 });
 
 app.post("/api/auth/login", authRateLimit, (req, res) => {
-  const email = String(req.body.email || "").trim().toLowerCase();
+  /* v3: الدخول باليوزر نيم. الإيميل مقبول كبديل للتوافق مع الحسابات القديمة
+     فقط، دون إظهاره في الواجهة. */
+  const identifier = String(req.body.username || req.body.login || req.body.email || "").trim();
   const password = String(req.body.password || "");
-  const user = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
+  let user = null;
+  if (identifier.includes("@")) {
+    user = db.prepare("SELECT * FROM users WHERE email = ?").get(identifier.toLowerCase());
+  } else if (identifier) {
+    user = db.prepare("SELECT * FROM users WHERE LOWER(username) = LOWER(?)").get(identifier);
+    if (!user) user = db.prepare("SELECT * FROM users WHERE email = ?").get(identifier.toLowerCase());
+  }
   if (!user || !verifyPassword(password, user.password_hash)) {
-    return res.status(401).json({ ok: false, error: "bad_credentials", message: "الإيميل أو الباسورد غلط" });
+    return res.status(401).json({ ok: false, error: "bad_credentials", message: "اليوزر نيم أو الباسورد غلط" });
   }
   res.json({ ok: true, token: signToken(user), user: publicUser(user) });
 });
@@ -164,9 +183,9 @@ app.post("/api/points/add", authRequired, (req, res) => {
 app.get("/api/leaderboard", (req, res) => {
   const limit = Math.min(Math.max(Number(req.query.limit || 20), 1), 50);
   const rows = db.prepare(
-    "SELECT id, name, stars, points, level FROM users WHERE role = 'student' ORDER BY points DESC, stars DESC LIMIT ?"
+    "SELECT id, username, name, stars, points, level FROM users WHERE role = 'student' ORDER BY points DESC, stars DESC LIMIT ?"
   ).all(limit);
-  res.json({ ok: true, leaderboard: rows.map((r, i) => ({ rank: i + 1, ...r })) });
+  res.json({ ok: true, leaderboard: rows.map((r, i) => ({ rank: i + 1, ...r, name: r.username || r.name })) });
 });
 
 /* ---------- الدعوات ---------- */
@@ -240,7 +259,7 @@ app.get("/api/teacher/students", authRequired, requireTeacher, (req, res) => {
     const exams = db.prepare("SELECT COUNT(*) c FROM exam_results WHERE user_id = ?").get(s.id).c;
     const labs = prog.oloom_lab_done && typeof prog.oloom_lab_done === "object" ? Object.keys(prog.oloom_lab_done).length : 0;
     const last = db.prepare("SELECT MAX(updated_at) m FROM progress WHERE user_id = ?").get(s.id).m;
-    return { id: s.id, name: s.name, email: s.email, stars: s.stars, points: s.points, level: s.level, lessons_done: lessons, exams, labs_done: labs, last_sync: last, created_at: s.created_at };
+    return { id: s.id, username: s.username || s.name, name: s.name, email: s.email, stars: s.stars, points: s.points, level: s.level, lessons_done: lessons, exams, labs_done: labs, last_sync: last, created_at: s.created_at };
   });
   res.json({ ok: true, count: out.length, students: out });
 });

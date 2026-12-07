@@ -12,6 +12,7 @@ db.exec("PRAGMA foreign_keys = ON;");
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT UNIQUE,
   name TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
@@ -74,6 +75,36 @@ CREATE INDEX IF NOT EXISTS idx_referrals_inviter ON referrals(inviter_id);
 // إصلاح ترقيعي آمن لو قاعدة قديمة بدون عمود device_id
 try { db.exec("ALTER TABLE users ADD COLUMN device_id TEXT;"); } catch (e) { /* موجود أصلاً */ }
 
+/* v3: عمود username الفريد + migration آمنة لقواعد v2 القديمة.
+   (ALTER TABLE في SQLite لا يقبل UNIQUE على العمود الجديد، فالفرادة تُفرض
+   بفهرس فريد منفصل — والقيم NULL لا تتعارض في الفهرس الفريد.) */
+try { db.exec("ALTER TABLE users ADD COLUMN username TEXT;"); } catch (e) { /* موجود أصلاً */ }
+try { db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username);"); } catch (e) { /* موجود أصلاً */ }
+try { db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_ci ON users(LOWER(username));"); } catch (e) { /* موجود أصلاً */ }
+
+/* ملء username للحسابات القديمة (v2) التي بلا username:
+   - من الاسم إن كان صالحاً كيوزر نيم، وإلا من الجزء قبل @ في الإيميل، وإلا user<id>.
+   - عند التعارض يُضاف لاحقة رقمية. مثال: حساب mohamed القديم يبقى mohamed. */
+function usernameCandidate(u) {
+  const clean = (s) => String(s || "").trim().replace(/\s+/g, "_").replace(/[^\u0600-\u06FFa-zA-Z0-9_\-]/g, "").slice(0, 20);
+  let c = clean(u.name);
+  if (c.length < 3) c = clean(String(u.email || "").split("@")[0]);
+  if (c.length < 3) c = "user" + u.id;
+  return c;
+}
+function ensureUsernames() {
+  const rows = db.prepare("SELECT id, name, email, username FROM users WHERE username IS NULL OR TRIM(username) = '' ORDER BY id").all();
+  for (const u of rows) {
+    let base = usernameCandidate(u), cand = base, n = 2;
+    while (db.prepare("SELECT id FROM users WHERE LOWER(username) = LOWER(?) AND id <> ?").get(cand, u.id)) {
+      cand = (base + n).slice(0, 20); n++;
+      if (n > 999) { cand = "user" + u.id; break; }
+    }
+    db.prepare("UPDATE users SET username = ? WHERE id = ?").run(cand, u.id);
+  }
+}
+try { ensureUsernames(); } catch (e) { console.error("username migration failed:", e.message); }
+
 function genReferralCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let code = "";
@@ -91,7 +122,7 @@ function uniqueReferralCode() {
 function publicUser(u) {
   if (!u) return null;
   return {
-    id: u.id, name: u.name, email: u.email, role: u.role,
+    id: u.id, username: u.username || u.name, name: u.name, email: u.email, role: u.role,
     stars: u.stars, points: u.points, coins: u.coins, level: u.level,
     referral_code: u.referral_code, referred_by: u.referred_by || null,
     created_at: u.created_at,
@@ -131,4 +162,4 @@ function yesterdayStr() {
   return dt.toISOString().slice(0, 10);
 }
 
-module.exports = { db, genReferralCode, uniqueReferralCode, publicUser, addPoints, getProgress, setProgress, todayStr, yesterdayStr };
+module.exports = { db, genReferralCode, uniqueReferralCode, publicUser, addPoints, getProgress, setProgress, todayStr, yesterdayStr, ensureUsernames, usernameCandidate };

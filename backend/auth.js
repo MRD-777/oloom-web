@@ -10,7 +10,7 @@ const JWT_EXPIRES = process.env.JWT_EXPIRES || "30d";
 function hashPassword(pw) { return bcrypt.hashSync(pw, 10); }
 function verifyPassword(pw, hash) { return bcrypt.compareSync(pw, hash); }
 function signToken(user) {
-  return jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: JWT_EXPIRES });
+  return jwt.sign({ id: user.id, username: user.username || user.name, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: JWT_EXPIRES });
 }
 function authRequired(req, res, next) {
   const h = req.headers.authorization || "";
