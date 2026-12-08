@@ -1,4 +1,4 @@
-# علوم متكاملة — الباك اند v1
+# ومضة v46 — الباك اند v3
 
 ## التشغيل
 ```bash
@@ -7,7 +7,7 @@ npm install
 node server.js
 # السيرفر على http://localhost:3000
 # الواجهة على http://localhost:3000/  (بيخدم index.html و lab.html و backend.js من مجلد المشروع)
-# أو بشكل منفصل: python -m http.server 8095  من مجلد oloom-web-v2 ثم افتح http://127.0.0.1:8095/
+# أو بشكل منفصل: python -m http.server 8095  من مجلد oloom-web-v46 ثم افتح http://127.0.0.1:8095/
 #   وفي الحالة دي الواجهة بتكلم الباك اند على http://localhost:3000 تلقائياً،
 #   ولو الباك اند على عنوان تاني: افتح الواجهة بـ ?api=http://HOST:3000
 ```
@@ -22,8 +22,8 @@ DB_PATH=./oloom.db
 ## الـ API
 | الطريقة | المسار | وصف |
 |---|---|---|
-| POST | /api/auth/register | {name,email,password,referralCode?,deviceId?,teacherCode?} — teacherCode=2025 يعمل حساب معلمة |
-| POST | /api/auth/login | {email,password} |
+| POST | /api/auth/register | {username,email,password,referralCode?,deviceId?,teacherCode?} — teacherCode=2025 يعمل حساب معلمة |
+| POST | /api/auth/login | {username,password} (يقبل الإيميل كبديل للتوافق مع الحسابات القديمة) |
 | GET | /api/me | بياناتي (توكن) |
 | POST | /api/sync | {data:{oloom_*:...}} — دمج التقدم المحلي + دفع مكافأة الدعوة لو أول درس خلص |
 | GET | /api/sync | كل تقدمي من السيرفر |

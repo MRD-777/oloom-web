@@ -2,8 +2,8 @@
 # علوم متكاملة — اختبار API v3 (الدخول باليوزر نيم)
 # يمسح قاعدة البيانات المحلية ويعيد بناءها من الصفر، ثم يختبر التسجيل/الدخول/الدعوات/اليومية.
 B=http://localhost:3000
-rm -f ~/workspace/oloom-web-v2/backend/oloom.db*
-cd ~/workspace/oloom-web-v2/backend && (PORT=3000 node server.js > /tmp/oloom-server.log 2>&1 &) ; echo $! > /tmp/oloom.pid
+rm -f ~/workspace/oloom-web-v46/backend/oloom.db*
+cd ~/workspace/oloom-web-v46/backend && (PORT=3000 node server.js > /tmp/oloom-server.log 2>&1 &) ; echo $! > /tmp/oloom.pid
 sleep 2
 echo "== health =="; curl -s $B/api/health; echo
 echo "== register inviter (username ahmed) =="; curl -s -X POST $B/api/auth/register -H 'Content-Type: application/json' -d '{"username":"ahmed","email":"ahmed@test.com","password":"secret123","deviceId":"dev-ahmed"}'; echo
@@ -43,6 +43,6 @@ echo "== student calling teacher endpoint (expect 403) =="; curl -s -o /dev/null
 echo "== unauthenticated /api/me (expect 401) =="; curl -s -o /dev/null -w "%{http_code}\n" $B/api/me
 echo "== self-referral attempt: register Omar with Ahmed code but same device as Ahmed (expect referral blocked, register ok) =="; curl -s -X POST $B/api/auth/register -H 'Content-Type: application/json' -d "{\"username\":\"omar\",\"email\":\"omar@test.com\",\"password\":\"secret123\",\"referralCode\":\"$CODE_A\",\"deviceId\":\"dev-ahmed\"}"; echo
 echo "== bad referral code (expect 400) =="; curl -s -o /dev/null -w "%{http_code}\n" -X POST $B/api/auth/register -H 'Content-Type: application/json' -d '{"username":"baduser","email":"bad@test.com","password":"secret123","referralCode":"OLOOM-XXXXXX"}'
-echo "== frontend served =="; curl -s -o /dev/null -w "index %{http_code} %{size_download} bytes\n" $B/ ; curl -s -o /dev/null -w "backend.js %{http_code} %{size_download} bytes\n" $B/backend.js ; curl -s -o /dev/null -w "lab.html %{http_code}\n" $B/lab.html
+echo "== frontend served =="; curl -s -o /dev/null -w "index %{http_code} %{size_download} bytes\n" $B/ ; curl -s -o /dev/null -w "backend.js %{http_code} %{size_download} bytes\n" $B/backend.js ; curl -s -o /dev/null -w "lab.html %{http_code}\n" $B/lab.html ; curl -s -o /dev/null -w "js3d s3d-core %{http_code} %{size_download} bytes\n" $B/js3d/s3d-core.bundle.js
 kill $(cat /tmp/oloom.pid) 2>/dev/null || true
 echo DONE

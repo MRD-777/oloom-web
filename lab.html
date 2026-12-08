@@ -470,123 +470,60 @@ canvas.chart{border:3px solid #d9cdfc !important;border-radius:14px !important;b
 .exp-card .num,.station-card .count{border:2px solid rgba(46,58,104,.18) !important;box-shadow:none !important;border-radius:10px !important}
 
 </style>
-<style id="responsive-patch">
-html, body { max-width: 100%; overflow-x: hidden; }
-img, video, canvas, svg { max-width: 100%; }
-
-/* Refined Tactile Buttons & Cards */
-.btn {
-  border-radius: 14px;
-  border-bottom: 4px solid var(--line);
-  padding: 10px 20px;
-  min-height: 46px;
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(23, 48, 60, .10);
-  transition: transform .15s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+<style id="v42-lab-style">
+/* ===== V42 — virtual lab chrome in the reference rose design (interiors untouched) ===== */
+@font-face{font-family:'Amiri';src:url('fonts/Amiri-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'Amiri';src:url('fonts/Amiri-Bold.ttf') format('truetype');font-weight:700}
+body{
+  background:
+    radial-gradient(560px 300px at 12% -40px, rgba(227,166,172,.16), rgba(227,166,172,0) 70%),
+    radial-gradient(700px 380px at 88% 108%, rgba(241,211,209,.35), rgba(241,211,209,0) 70%),
+    #FAF5F1 !important;
+  background-attachment:fixed;
+  color:#4A423E;
 }
-.btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(14, 124, 134, .20);
+h1,h2,h3{font-family:'Amiri',serif;color:#211D1B}
+.home-head,.list-head{
+  background:#fff !important;border:1px solid #EFE4DF !important;border-radius:24px !important;
+  box-shadow:0 10px 30px rgba(120,80,80,.08) !important;color:#211D1B !important;padding:18px 16px 14px;
 }
-.btn:active:not(:disabled) {
-  transform: translateY(1px) scale(.985);
+.home-head h1{
+  background:transparent !important;border:none !important;border-bottom:none !important;
+  border-radius:0 !important;color:#211D1B !important;text-shadow:none !important;
+  box-shadow:none !important;padding:0;
 }
-.btn.primary {
-  border-bottom-color: #08565d;
-  box-shadow: 0 5px 14px rgba(14, 124, 134, .28);
+#vlab-progress{
+  background:#F8E9EA !important;color:#211D1B !important;border:1px solid #EFE4DF !important;
+  border-bottom:1px solid #EFE4DF !important;border-radius:16px !important;
+  box-shadow:0 5px 16px rgba(120,80,80,.06) !important;text-shadow:none !important;
+  font-family:'Amiri',serif;font-size:17px !important;padding:8px 14px !important;
 }
-.btn.primary:hover:not(:disabled) {
-  box-shadow: 0 8px 20px rgba(14, 124, 134, .36);
+.home-head p{color:#97857F !important;text-shadow:none !important;font-weight:600}
+.hall{
+  border:1px solid #EFE4DF !important;border-bottom:1px solid #EFE4DF !important;border-radius:22px !important;
+  box-shadow:0 10px 30px rgba(120,80,80,.08) !important;
 }
-.btn.gold {
-  border-bottom-color: #a1770a;
-  box-shadow: 0 5px 14px rgba(212, 160, 23, .28);
+.station-card{
+  background:#fff !important;border:1px solid #EFE4DF !important;border-bottom:1px solid #EFE4DF !important;
+  border-radius:20px !important;box-shadow:0 8px 22px rgba(120,80,80,.07) !important;color:#4A423E !important;
 }
-.btn.small {
-  padding: 7px 15px;
-  min-height: 38px;
-  border-radius: 11px;
-  border-bottom-width: 3px;
+.station-card p{color:#97857F !important}
+.station-card .count{border:1.5px solid #EFE4DF !important;border-radius:999px !important;box-shadow:none !important;background:#F8E9EA}
+.btn{
+  border:1px solid #E7D9D4 !important;background:#fff !important;color:#211D1B !important;
+  border-radius:13px !important;box-shadow:0 4px 12px rgba(120,80,80,.05) !important;
 }
-.btn:focus-visible, .station-card:focus-visible, .exp-card:focus-visible, .opt:focus-visible {
-  outline: 3px solid rgba(14, 124, 134, .35);
-  outline-offset: 2px;
-}
-
-.stations {
-  align-items: stretch;
-  gap: 16px;
-}
-.station-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 20px 18px;
-  border-radius: 20px;
-  border-bottom: 5px solid var(--line);
-  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
-}
-.station-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 26px rgba(14, 124, 134, .16);
-  border-color: var(--accent);
-}
-.station-card .count {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
-.exp-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-radius: 18px;
-  border-bottom: 4px solid var(--line);
-  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
-}
-.exp-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(14, 124, 134, .15);
-  border-color: var(--accent);
-}
-
-.exp-top {
-  gap: 10px 12px;
-}
-
-.seg {
-  border-radius: 14px;
-  padding: 4px;
-}
-.seg button {
-  border-radius: 10px;
-}
-
-.opt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-radius: 14px;
-  border-bottom: 4px solid var(--line);
-  transition: transform .14s ease, border-color .18s ease, background .18s ease;
-}
-.opt:hover:not(:disabled) {
-  border-color: var(--accent);
-  background: rgba(14, 124, 134, .07);
-  transform: translateY(-1px);
-}
-
-@media (max-width: 560px) {
-  .seg {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .seg button { width: 100%; }
-  .exp-top .btn { flex: 1 1 auto; }
-}
+.btn.primary{background:#B76E79 !important;border-color:#B76E79 !important;color:#fff !important;box-shadow:0 8px 20px rgba(183,110,121,.24) !important}
+.btn.gold{background:#F8E9EA !important;border-color:#E7D9D4 !important;color:#B76E79 !important}
+.chip{background:#fff !important;border:1px solid #E7D9D4 !important;color:#4A423E !important}
+.chip:hover,.btn:hover{border-color:#D89A9E !important}
+.panel{background:#fff !important;border:1px solid #EFE4DF !important;border-radius:20px !important;box-shadow:0 8px 22px rgba(120,80,80,.06) !important}
+.list-head h2,.exp-top h2{color:#211D1B !important;text-shadow:none !important}
+.foot-note{color:#97857F !important}
+input,select,textarea{border:1.5px solid #EFE4DF !important;border-radius:12px !important;background:#FDFBF9 !important;box-shadow:none !important;color:#211D1B}
 </style>
+
+
 </head>
 <body>
 <div class="wrap">
@@ -1268,1382 +1205,112 @@ function thermometerEl(ctx, x, y, len){
 ;
 
 /* =====================================================================
-   فيزياء ٢ — الكثافة والطفو وقراءة الهيدرومتر (محاكاة 2.5D واقعية على Canvas)
+   فيزياء ٢ — الكثافة والطفو وقراءة الهيدرومتر
    ===================================================================== */
 EXPERIMENTS.push({
   id:"density", st:"phys", title:"الكثافة والطفو — لماذا يطفو الخشب ويغوص الحديد؟",
   safety:"تعامل مع القطع المعدنية بحذر حتى لا تسقط على قدمك، وجفّف أي ماء ينسكب على الطاولة فورًا.",
-  goal:"قياس كتلة وحجم قطع من مواد مختلفة وحساب كثافتها ρ = m ÷ V، والتنبؤ بسلوكها في الماء (طفو/غوص/تعلّق) ومقارنة ذلك بكثافة السائل، وقراءة الهيدرومتر والميزان النابض.",
-  conclusion:"الكثافة = الكتلة ÷ الحجم. وفق قاعدة أرخميدس، يتعرّض الجسم المغمور لقوة دفع لأعلى تساوي وزن السائل المزاح: إذا كانت كثافة الجسم أقل من كثافة السائل يطفو بنسبة جزء مغمور تساوي (كثافة الجسم ÷ كثافة السائل)، وإذا كانت أكبر يغوص، وإذا تساوتا يبقى معلّقًا. والهيدرومتر يقيس كثافة السائل مباشرة.",
+  goal:"قياس كتلة وحجم قطع من مواد مختلفة وحساب كثافتها ρ = m ÷ V، والتنبؤ بسلوكها في الماء (طفو/غوص) ومقارنة ذلك بكثافة الماء، وقراءة الهيدرومتر.",
+  conclusion:"الكثافة = الكتلة ÷ الحجم. الجسم الذي كثافته أقل من كثافة الماء (١ جم/سم³) يطفو، والذي كثافته أكبر يغوص، والذي يساويها يبقى معلّقًا. والهيدرومتر يقيس كثافة السائل مباشرة: يغوص أكثر في السائل الأقل كثافة.",
   steps:[
-    {t:"اختر مادة من القائمة (مثل الخشب أو الفلين) ولاحظ كتلتها وحجمها وكثافتها ووزنها على الميزان.",done:s=>s.picked},
-    {t:"اسحب القطعة وأفلتها داخل خزان الماء (أو اضغط «إسقاط في الحوض»)، ولاحظ: هل تطفو أم تغوص؟",target:"block",done:s=>s.dropped},
-    {t:"جرّب مادة معدنية أو ثقيلة (الألومنيوم أو الحديد أو الحجر) وقارن سلوكها وارتفاع منسوب الماء.",done:s=>s.triedMetal},
-    {t:"اضغط على الهيدرومتر في الأسطوانة اليسرى لقراءة كثافة السائل عند السطح، وجرّب أسهم القوى والميزان.",done:s=>s.readHydro}
+    {t:"اختر مادة من القائمة (مثل الخشب) ولاحظ كتلتها وحجمها وكثافتها المحسوبة.",done:s=>s.picked},
+    {t:"اسحب القطعة وأفلتها داخل خزان الماء، ولاحظ: هل تطفو أم تغوص؟",target:"block",done:s=>s.dropped},
+    {t:"جرّب مادة معدنية (الألومنيوم أو الحديد) وقارن سلوكها بسلوك الخشب.",done:s=>s.triedMetal},
+    {t:"انظر إلى الهيدرومتر في الأسطوانة واقرأ كثافة الماء عند سطح السائل.",done:s=>s.readHydro}
   ],
   quiz:[
-    {q:"قطعة كتلتها ٢٤٠ جم وحجمها ٣٠٠ سم³، فكثافتها تساوي… وسلوكها في الماء…",opts:["١٫٢٥ جم/سم³ — تغوص","٠٫٨ جم/سم³ — تطفو","٠٫٨ جم/سم³ — تغوص","١٫٢٥ جم/سم³ — تطفو"],ans:1,why:"ρ = ٢٤٠ ÷ ٣٠٠ = ٠٫٨ جم/سم³ وهي أقل من كثافة الماء (١) فتطفو وينغمر ٨٠٪ منها."},
+    {q:"قطعة كتلتها ٢٤٠ جم وحجمها ٣٠٠ سم³، فكثافتها تساوي… وسلوكها في الماء…",opts:["١٫٢٥ جم/سم³ — تغوص","٠٫٨ جم/سم³ — تطفو","٠٫٨ جم/سم³ — تغوص","١٫٢٥ جم/سم³ — تطفو"],ans:1,why:"ρ = ٢٤٠ ÷ ٣٠٠ = ٠٫٨ جم/سم³ وهي أقل من كثافة الماء (١) فتطفو."},
     {q:"يطفو الجسم على الماء عندما تكون كثافته…",opts:["أكبر من كثافة الماء","أقل من كثافة الماء","مساوية لضعف كثافة الماء","صفرًا"],ans:1,why:"الطفو يحدث عندما تكون كثافة الجسم أقل من كثافة السائل."},
     {q:"وحدة قياس الكثافة في هذه التجربة هي…",opts:["جم/سم³","نيوتن","سم³/جم","جم فقط"],ans:0,why:"الكثافة = الكتلة (جم) ÷ الحجم (سم³)."}
   ],
   mount(ctx){
-    const {svg,stage,state}=ctx;
-    svg.style.display="none";
-
+    const {root,G,state}=ctx;
     const MATS=[
-      {name:"فلين",rho:.24,kind:"cork"},
-      {name:"خشب الصنوبر",rho:.50,kind:"wood"},
-      {name:"بلاستيك",rho:.90,kind:"plastic"},
-      {name:"ثلج",rho:.92,kind:"ice"},
-      {name:"شمع",rho:.96,kind:"wax"},
-      {name:"خشب الأبنوس",rho:1.00,kind:"ebony"},
-      {name:"مطاط",rho:1.15,kind:"rubber"},
-      {name:"زجاج",rho:2.50,kind:"glass"},
-      {name:"حجر",rho:2.65,kind:"stone"},
-      {name:"ألومنيوم",rho:2.70,kind:"aluminum"},
-      {name:"حديد",rho:7.80,kind:"iron"},
-      {name:"نحاس",rho:8.96,kind:"copper"}
+      {name:"فلين",rho:.24,color:"#e8cf9a",dark:"#b08d4f"},
+      {name:"خشب الصنوبر",rho:.5,color:"#c99a5f",dark:"#8a5c2c"},
+      {name:"بلاستيك",rho:.9,color:"#e2703a",dark:"#a34d22"},
+      {name:"ثلج",rho:.92,color:"#cfeef8",dark:"#7fb2c2"},
+      {name:"شمع",rho:.96,color:"#f3e5c3",dark:"#c2a15e"},
+      {name:"مطاط",rho:1.15,color:"#4c4c55",dark:"#2b2b31"},
+      {name:"زجاج",rho:2.5,color:"#a8d8c8",dark:"#4d8a74"},
+      {name:"ألومنيوم",rho:2.7,color:"#c3cfd6",dark:"#778b96"},
+      {name:"حديد",rho:7.8,color:"#8fa3ad",dark:"#4c606b"},
+      {name:"نحاس",rho:8.96,color:"#e89a5f",dark:"#a34d22"}
     ];
-
-    /* أبعاد المشهد ثلاثي الأبعاد (2.5D Perspective Lab Bench) */
-    const W=760, H=430;
-    const BENCH_TOP_Y=350, BENCH_FRONT_Y=394;
-    const HX=32, HY=104, HW=72, HH=266, HS_BASE=186;
-    const TX=342, TY=98, TW=338, TH=274, FLOOR_Y=TY+TH-10; /* FLOOR_Y=362 */
-    const TDY=14; /* عمق المنظور للسطح العلوي والقاع */
-    const SURF_BASE=192, MAX_RISE=34;
-    const BW=88, BH=58, DX=14, DY=12;
-    const HOME_X=216, HOME_ROD_X=138;
-    const SCALE_TANK_X=486, SCALE_ROD_X=326;
-
-    state.mat=MATS[0];
-    state.V=200;
-    state.liquidRho=1.00;
-    state.dropped=false;
-    state.inWater=false;
-    state.picked=false;
-    state.triedMetal=false;
-    state.readHydro=false;
-    state.showForces=false;
-    state.scaleMode=false;
-
-    const canvas=document.createElement("canvas");
-    canvas.className="mainview";
-    canvas.setAttribute("role","img");
-    canvas.setAttribute("aria-label","محاكاة الكثافة والطفو وقانون أرخميدس ثلاثية الأبعاد");
-    stage.appendChild(canvas);
-    const c=canvas.getContext("2d");
-
-    let dpr=1;
-    function resizeCanvas(){
-      dpr=Math.min(window.devicePixelRatio||1,2);
-      canvas.width=Math.round(W*dpr);
-      canvas.height=Math.round(H*dpr);
+    state.mat=MATS[0]; state.V=200; state.dropped=false; state.inWater=false;
+    drawBench(ctx);
+    /* خزان الماء */
+    const TX=400,TY=96,TW=320,TH=282, SURF=150;
+    liquidIn(ctx,TX+6,SURF,TW-12,TY+TH-6,"#3fa9cf");
+    glassTank(ctx,TX,TY,TW,TH);
+    svgText(root,TX+TW/2,84,"خزان الماء — اسحب القطعة إلى هنا",{fill:"#1f7fa8","font-size":15.5});
+    for(let i=0;i<5;i++){ const y=SURF+ i*48; S("line",{x1:TX+TW-34,y1:y,x2:TX+TW-12,y2:y,stroke:"#47616e","stroke-width":1.6},root); }
+    /* أسطوانة الهيدرومتر */
+    const HX=96,HY=120,HW=74,HH=258, HS=176;
+    liquidIn(ctx,HX+4,HS,HW-8,HY+HH-5,"#3fa9cf");
+    glassTank(ctx,HX,HY,HW,HH);
+    const hydro=S("g",null,root);
+    S("rect",{x:HX+HW/2-4,y:HS-58,width:8,height:86,rx:4,fill:"#fdfdf6",stroke:"#47616e","stroke-width":1.6},hydro);
+    S("circle",{cx:HX+HW/2,cy:HS+34,r:15,fill:"#fdfdf6",stroke:"#47616e","stroke-width":1.6},hydro);
+    S("circle",{cx:HX+HW/2,cy:HS+38,r:7,fill:"#5d707a"},hydro);
+    for(let i=0;i<5;i++){ const y=HS-50+i*13; S("line",{x1:HX+HW/2-4,y1:y,x2:HX+HW/2+4,y2:y,stroke:"#c0392b","stroke-width":1.4},hydro); }
+    S("line",{x1:HX+HW/2-16,y1:HS,x2:HX+HW/2+16,y2:HS,stroke:"#c0392b","stroke-width":2.4},hydro);
+    svgText(root,HX+HW/2,404,"هيدرومتر: القراءة عند سطح السائل = ١٫٠٠ جم/سم³",{fill:"#1f7fa8","font-size":13.5});
+    hydro.addEventListener("pointerdown",()=>{ state.readHydro=true; ctx.msg("قراءة الهيدرومتر: الخط الأحمر عند سطح الماء يشير إلى كثافة الماء = ١٫٠٠ جم/سم³. في سائل أكثف سيطفو الهيدرومتر أعلى.","ok"); });
+    hydro.setAttribute("cursor","pointer");
+    /* القطعة القابلة للسحب */
+    const block=S("g",{"data-hl":"block"},root);
+    const bRect=S("rect",{x:-46,y:-30,width:92,height:60,rx:7,strokeWidth:2.5},block);
+    const bName=svgText(block,0,6,"",{"font-size":16,fill:"#fff"});
+    const HOME={x:236,y:210};
+    let animY=null, targetY=HOME.y, curPos={x:HOME.x,y:HOME.y};
+    function paintBlock(){
+      bRect.setAttribute("fill",state.mat.color); bRect.setAttribute("stroke",state.mat.dark);
+      bName.textContent=state.mat.name; bName.setAttribute("fill",state.mat.rho<1?"#4a3312":"#ffffff");
     }
-    resizeCanvas();
-    window.addEventListener("resize",resizeCanvas);
-    ctx.cleanup(()=>window.removeEventListener("resize",resizeCanvas));
-
-    const reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    /* ---------- أدوات الرسم المساعدة ---------- */
-    function rrPath(g,x,y,w,h,r){
-      g.beginPath();
-      g.moveTo(x+r,y); g.lineTo(x+w-r,y); g.quadraticCurveTo(x+w,y,x+w,y+r);
-      g.lineTo(x+w,y+h-r); g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-      g.lineTo(x+r,y+h); g.quadraticCurveTo(x,y+h,x,y+h-r);
-      g.lineTo(x,y+r); g.quadraticCurveTo(x,y,x+r,y);
-      g.closePath();
-    }
-    function seeded(i){ const x=Math.sin(i*12.9898+78.233)*43758.5453; return x-Math.floor(x); }
-
-    /* ---------- مخبأ خامات الأجسام 2.5D (تُبنى مرة واحدة لكل مادة لأداء 60fps) ---------- */
-    const matCache=new Map();
-    const SPR_W=BW+DX+16, SPR_H=BH+DY+16;
-    const SPR_OX=8, SPR_OY=DY+8; /* موقع الزاوية العلوية اليسرى للوجه الأمامي داخل الـ Sprite */
-
-    function polyPath(g,pts){
-      g.beginPath();
-      g.moveTo(pts[0][0],pts[0][1]);
-      for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]);
-      g.closePath();
-    }
-
-    function getMatCanvas(mat){
-      if(matCache.has(mat.kind)) return matCache.get(mat.kind);
-      const oc=document.createElement("canvas");
-      oc.width=SPR_W; oc.height=SPR_H;
-      const g=oc.getContext("2d");
-      const fx=SPR_OX, fy=SPR_OY;
-
-      if(mat.kind==="stone"){
-        /* صخرة جرانيتية منحوتة متعددة الأوجه 3D */
-        const front=[[fx+4,fy+12],[fx+24,fy+2],[fx+BW-22,fy],[fx+BW-4,fy+14],[fx+BW,fy+BH-10],[fx+BW-16,fy+BH],[fx+12,fy+BH],[fx,fy+BH-12]];
-        const top=[[fx+4,fy+12],[fx+24,fy+2],[fx+BW-22,fy],[fx+BW-10,fy-9],[fx+32,fy-9],[fx+14,fy+1]];
-        const side=[[fx+BW-22,fy],[fx+BW-10,fy-9],[fx+BW+10,fy+4],[fx+BW+10,fy+BH-18],[fx+BW,fy+BH-10],[fx+BW-4,fy+14]];
-
-        /* الوجه العلوي */
-        g.save(); polyPath(g,top); g.clip();
-        const tGr=g.createLinearGradient(fx,fy-10,fx+BW,fy+12);
-        tGr.addColorStop(0,"#cbc6bc"); tGr.addColorStop(1,"#a5a096");
-        g.fillStyle=tGr; g.fillRect(fx-2,fy-12,BW+DX+4,30);
-        for(let i=0;i<70;i++){
-          g.fillStyle=i%2===0?"rgba(45,42,38,.28)":"rgba(255,252,245,.32)";
-          g.fillRect(fx+seeded(i*3)*BW,fy-10+seeded(i*3+1)*24,1.6,1.6);
-        }
-        g.restore();
-
-        /* الوجه الجانبي الأيمن */
-        g.save(); polyPath(g,side); g.clip();
-        const sGr=g.createLinearGradient(fx+BW-18,fy,fx+BW+12,fy+BH);
-        sGr.addColorStop(0,"#726f68"); sGr.addColorStop(1,"#484640");
-        g.fillStyle=sGr; g.fillRect(fx+BW-24,fy-12,40,BH+16);
-        for(let i=0;i<60;i++){
-          g.fillStyle=i%2===0?"rgba(20,18,16,.34)":"rgba(200,196,188,.22)";
-          g.fillRect(fx+BW-20+seeded(i*5)*32,fy-8+seeded(i*5+1)*BH,1.6,1.6);
-        }
-        g.restore();
-
-        /* الوجه الأمامي */
-        g.save(); polyPath(g,front); g.clip();
-        const fGr=g.createLinearGradient(fx,fy,fx+BW,fy+BH);
-        fGr.addColorStop(0,"#ada99f"); fGr.addColorStop(.55,"#88847b"); fGr.addColorStop(1,"#64615a");
-        g.fillStyle=fGr; g.fillRect(fx,fy,BW,BH);
-        for(let i=0;i<220;i++){
-          g.fillStyle=i%3===0?"rgba(38,34,30,.36)":(i%3===1?"rgba(245,242,235,.32)":"rgba(130,115,96,.30)");
-          g.beginPath(); g.arc(fx+seeded(i*4)*BW,fy+seeded(i*4+1)*BH,.8+seeded(i*4+2)*1.9,0,Math.PI*2); g.fill();
-        }
-        /* شق صخري طبيعي */
-        g.strokeStyle="rgba(42,38,34,.35)"; g.lineWidth=1.4;
-        g.beginPath(); g.moveTo(fx+18,fy+16); g.lineTo(fx+36,fy+28); g.lineTo(fx+31,fy+42); g.stroke();
-        g.restore();
-
-        [top,side,front].forEach(p=>{ polyPath(g,p); g.strokeStyle="rgba(40,38,35,.48)"; g.lineWidth=1.6; g.stroke(); });
-        matCache.set(mat.kind,oc);
-        return oc;
-      }
-
-      /* متوازي مستطيلات ثلاثي الأبعاد بحواف ناعمة لباقي المواد */
-      const topPoly=[[fx+2,fy+1],[fx+DX+2,fy-DY],[fx+BW+DX-2,fy-DY],[fx+BW-1,fy+1]];
-      const sidePoly=[[fx+BW-1,fy+1],[fx+BW+DX-2,fy-DY],[fx+BW+DX-2,fy+BH-DY-2],[fx+BW-1,fy+BH-2]];
-
-      function paintPalette(face){
-        if(mat.kind==="cork"){
-          return face==="top"?["#f5dfb0","#e2c082"]:face==="side"?["#b88e4c","#8f6930"]:["#ebd09a","#cfa865","#ad8240"];
-        } else if(mat.kind==="wood"){
-          return face==="top"?["#e8bd82","#cfa060"]:face==="side"?["#9b672f","#73481c"]:["#d9a86a","#bc8444","#935f26"];
-        } else if(mat.kind==="ebony"){
-          return face==="top"?["#634c44","#49352f"]:face==="side"?["#271915","#170e0c"]:["#4e3a34","#36241f","#211512"];
-        } else if(mat.kind==="plastic"){
-          return face==="top"?["#ffb68e","#f0864d"]:face==="side"?["#bd4c1b","#8d320d"]:["#ff9b68","#e66c31","#b44314"];
-        } else if(mat.kind==="ice"){
-          return face==="top"?["rgba(245,253,255,.92)","rgba(204,240,252,.82)"]:face==="side"?["rgba(130,202,228,.82)","rgba(94,168,200,.86)"]:["rgba(232,250,255,.88)","rgba(176,229,248,.76)","rgba(122,198,228,.84)"];
-        } else if(mat.kind==="wax"){
-          return face==="top"?["#fffdf4","#f7e8c4"]:face==="side"?["#d4b672","#b3934f"]:["#fff9ea","#f1deb0","#cfa962"];
-        } else if(mat.kind==="rubber"){
-          return face==="top"?["#767886","#5a5c68"]:face==="side"?["#2d2e35","#1c1d22"]:["#5b5d69","#40414a","#26272e"];
-        } else if(mat.kind==="glass"){
-          return face==="top"?["rgba(232,252,248,.90)","rgba(182,232,222,.78)"]:face==="side"?["rgba(104,178,162,.82)","rgba(72,140,126,.88)"]:["rgba(220,248,243,.84)","rgba(154,218,205,.70)","rgba(96,174,158,.82)"];
-        } else if(mat.kind==="aluminum"){
-          return face==="top"?["#ffffff","#dbe4e9"]:face==="side"?["#97a8b2","#6c7d87"]:["#f2f6f8","#c5d1d8","#ffffff","#95a5ae"];
-        } else if(mat.kind==="iron"){
-          return face==="top"?["#b5c4cd","#8799a4"]:face==="side"?["#495863","#2c3840"]:["#9aaab4","#61737f","#bccad2","#3e4d57"];
-        } else { /* copper */
-          return face==="top"?["#ffe3c6","#ebb07d"]:face==="side"?["#9e491f","#723010"]:["#ffd7b2","#d97c40","#ffebd4","#9a441a"];
-        }
-      }
-
-      /* 1) الوجه العلوي */
-      g.save(); polyPath(g,topPoly); g.clip();
-      const tc=paintPalette("top");
-      const tGr=g.createLinearGradient(fx,fy-DY,fx+BW+DX,fy);
-      tGr.addColorStop(0,tc[0]); tGr.addColorStop(1,tc[1]);
-      g.fillStyle=tGr; g.fillRect(fx,fy-DY-2,BW+DX+4,DY+6);
-      if(mat.kind==="wood"||mat.kind==="ebony"){
-        g.strokeStyle=mat.kind==="ebony"?"rgba(20,12,10,.45)":"rgba(110,64,20,.26)";
-        g.lineWidth=1;
-        for(let i=0;i<5;i++){
-          const yy=fy-DY+2+i*2.5;
-          g.beginPath(); g.moveTo(fx,yy); g.lineTo(fx+BW+DX,yy); g.stroke();
-        }
-      } else if(mat.kind==="cork"){
-        for(let i=0;i<45;i++){
-          g.fillStyle=i%2===0?"rgba(122,84,32,.32)":"rgba(255,244,214,.30)";
-          g.fillRect(fx+seeded(i*7)*BW+4,fy-DY+seeded(i*7+1)*DY,1.6,1.4);
-        }
-      }
-      g.restore();
-
-      /* 2) الوجه الجانبي الأيمن */
-      g.save(); polyPath(g,sidePoly); g.clip();
-      const sc=paintPalette("side");
-      const sGr=g.createLinearGradient(fx+BW,fy-DY,fx+BW+DX,fy+BH);
-      sGr.addColorStop(0,sc[0]); sGr.addColorStop(1,sc[1]);
-      g.fillStyle=sGr; g.fillRect(fx+BW-2,fy-DY-2,DX+6,BH+4);
-      if(mat.kind==="wood"||mat.kind==="ebony"){
-        /* حلقات النمو في مقطع الخشب الجانبي! */
-        g.strokeStyle=mat.kind==="ebony"?"rgba(15,8,6,.5)":"rgba(98,54,16,.38)";
-        g.lineWidth=1;
-        for(let r=4;r<=26;r+=4){
-          g.beginPath(); g.ellipse(fx+BW+DX*.5,fy+BH*.48,r*.28,r,.1,0,Math.PI*2); g.stroke();
-        }
-      }
-      g.restore();
-
-      /* 3) الوجه الأمامي */
-      g.save();
-      rrPath(g,fx,fy,BW,BH,7);
-      g.clip();
-      const fc=paintPalette("front");
-      const fGr=g.createLinearGradient(fx,fy,fx+BW,fy+BH);
-      if(fc.length===4){
-        fGr.addColorStop(0,fc[0]); fGr.addColorStop(.28,fc[1]); fGr.addColorStop(.48,fc[2]); fGr.addColorStop(1,fc[3]);
-      } else {
-        fGr.addColorStop(0,fc[0]); fGr.addColorStop(.55,fc[1]); fGr.addColorStop(1,fc[2]);
-      }
-      g.fillStyle=fGr; g.fillRect(fx,fy,BW,BH);
-
-      /* تفاصيل الخامة على الوجه الأمامي */
-      if(mat.kind==="cork"){
-        for(let i=0;i<165;i++){
-          g.fillStyle=i%3===0?"rgba(118,80,30,.38)":"rgba(255,244,214,.32)";
-          g.beginPath(); g.ellipse(fx+seeded(i*3)*BW,fy+seeded(i*3+1)*BH,1.1+seeded(i*3+2)*2.4,.9+seeded(i*5)*1.4,seeded(i)*3,0,Math.PI*2); g.fill();
-        }
-      } else if(mat.kind==="wood"||mat.kind==="ebony"){
-        g.strokeStyle=mat.kind==="ebony"?"rgba(18,10,8,.55)":"rgba(105,60,18,.34)";
-        for(let i=0;i<10;i++){
-          const yy=fy+5+i*(BH/9);
-          g.lineWidth=1+seeded(i)*1.4;
-          g.beginPath(); g.moveTo(fx,yy);
-          g.bezierCurveTo(fx+BW*.33,yy+Math.sin(i*1.7)*4.5,fx+BW*.66,yy-Math.cos(i*1.3)*4.5,fx+BW,yy+Math.sin(i)*2);
-          g.stroke();
-        }
-        g.strokeStyle=mat.kind==="ebony"?"rgba(90,65,55,.35)":"rgba(120,70,22,.42)";
-        g.lineWidth=1.4; g.beginPath(); g.ellipse(fx+BW*.25,fy+BH*.34,8.5,4.2,.14,0,Math.PI*2); g.stroke();
-      } else if(mat.kind==="plastic"){
-        const sh=g.createLinearGradient(fx,fy,fx+BW*.65,fy+BH*.65);
-        sh.addColorStop(0,"rgba(255,255,255,.46)"); sh.addColorStop(.45,"rgba(255,255,255,.06)"); sh.addColorStop(1,"rgba(255,255,255,0)");
-        g.fillStyle=sh; g.fillRect(fx,fy,BW,BH);
-      } else if(mat.kind==="ice"||mat.kind==="glass"){
-        g.fillStyle="rgba(255,255,255,.48)";
-        g.beginPath(); g.moveTo(fx+10,fy); g.lineTo(fx+28,fy); g.lineTo(fx+8,fy+BH); g.lineTo(fx,fy+BH); g.closePath(); g.fill();
-        g.beginPath(); g.moveTo(fx+38,fy); g.lineTo(fx+45,fy); g.lineTo(fx+25,fy+BH); g.lineTo(fx+18,fy+BH); g.closePath(); g.fill();
-        if(mat.kind==="ice"){
-          g.strokeStyle="rgba(255,255,255,.78)"; g.lineWidth=1.3;
-          g.beginPath(); g.moveTo(fx+54,fy+8); g.lineTo(fx+68,fy+24); g.lineTo(fx+60,fy+42); g.stroke();
-        }
-      } else if(mat.kind==="rubber"){
-        for(let i=0;i<115;i++){
-          g.fillStyle=i%2===0?"rgba(255,255,255,.06)":"rgba(0,0,0,.20)";
-          g.fillRect(fx+seeded(i*2)*BW,fy+seeded(i*2+1)*BH,1.5,1.5);
-        }
-      } else if(mat.kind==="aluminum"||mat.kind==="iron"||mat.kind==="copper"){
-        g.strokeStyle=mat.kind==="iron"?"rgba(255,255,255,.16)":"rgba(255,255,255,.26)";
-        g.lineWidth=.8;
-        for(let y=fy+4;y<fy+BH;y+=3){ g.beginPath(); g.moveTo(fx,y); g.lineTo(fx+BW,y); g.stroke(); }
-      }
-
-      /* حافة مضيئة على الحافة العلوية الأمامية */
-      g.strokeStyle="rgba(255,255,255,.65)"; g.lineWidth=1.8;
-      g.beginPath(); g.moveTo(fx+3,fy+1.5); g.lineTo(fx+BW-3,fy+1.5); g.stroke();
-      g.restore();
-
-      /* حدود 3D */
-      const strokeCol=mat.kind==="ice"?"#6bb4cc":mat.kind==="glass"?"#4d8e7a":"rgba(20,40,52,.45)";
-      g.strokeStyle=strokeCol; g.lineWidth=1.6;
-      polyPath(g,topPoly); g.stroke();
-      polyPath(g,sidePoly); g.stroke();
-      rrPath(g,fx,fy,BW,BH,7); g.stroke();
-
-      matCache.set(mat.kind,oc);
-      return oc;
-    }
-
-    /* ---------- مخزن الجسيمات والموجات الدائرية 3D (Object Pooling) ---------- */
-    const MAX_SPLASH=36;
-    const splashes=Array.from({length:MAX_SPLASH},()=>({active:false,x:0,y:0,vx:0,vy:0,r:2,alpha:0}));
-    const MAX_BUBBLES=28;
-    const bubbles=Array.from({length:MAX_BUBBLES},()=>({active:false,x:0,y:0,vy:0,r:2,ph:0,alpha:0}));
-    const MAX_RIPPLES=8;
-    const ripples=Array.from({length:MAX_RIPPLES},()=>({active:false,x:0,rx:6,ry:2,alpha:0,speed:1}));
-
-    function spawnSplash(x,y,intensity){
-      if(reducedMotion) return;
-      const count=Math.min(22,Math.round(9+intensity*13));
-      let spawned=0;
-      for(let i=0;i<MAX_SPLASH&&spawned<count;i++){
-        const p=splashes[i];
-        if(!p.active){
-          p.active=true;
-          p.x=x+(Math.random()-.5)*BW*.78;
-          p.y=y-2;
-          p.vx=(Math.random()-.5)*(130+intensity*130);
-          p.vy=-(120+Math.random()*(150+intensity*115));
-          p.r=2+Math.random()*3.2;
-          p.alpha=.96;
-          spawned++;
-        }
-      }
-      /* موجات دائرية (إهليلجية بالمنظور) تنتشر على السطح */
-      for(let r=0;r<MAX_RIPPLES;r++){
-        const rp=ripples[r];
-        if(!rp.active){
-          rp.active=true; rp.x=x; rp.rx=14; rp.ry=3.5; rp.alpha=.85; rp.speed=70+intensity*60;
-          break;
-        }
-      }
-    }
-    function spawnBubble(x,y,r){
-      if(reducedMotion) return;
-      for(let i=0;i<MAX_BUBBLES;i++){
-        const b=bubbles[i];
-        if(!b.active){
-          b.active=true;
-          b.x=x; b.y=y;
-          b.vy=-(40+Math.random()*38);
-          b.r=r||(1.8+Math.random()*2.8);
-          b.ph=Math.random()*Math.PI*2;
-          b.alpha=.82;
-          return;
-        }
-      }
-    }
-
-    /* ---------- شبكة موجة السطح (1D damped wave equation) ---------- */
-    const WAVE_N=44;
-    const waveU=new Float32Array(WAVE_N);
-    const waveV=new Float32Array(WAVE_N);
-    function disturbWave(worldX,impulse){
-      if(reducedMotion) return;
-      const t=clamp((worldX-(TX+8))/(TW-16),0,1);
-      const idx=Math.round(t*(WAVE_N-1));
-      for(let i=Math.max(1,idx-4);i<=Math.min(WAVE_N-2,idx+4);i++){
-        const d=Math.abs(i-idx);
-        waveV[i]+=impulse*Math.exp(-d*d*.35);
-      }
-    }
-
-    /* ---------- حسابات أرخميدس والقوى والميزان ---------- */
-    function computeMetrics(){
-      const m=state.mat.rho*state.V;                  /* جم */
-      const W_air=(m/1000)*9.8;                       /* نيوتن */
-      const inWaterZone=phys.inTank || (phys.dragging && phys.x>TX+6 && phys.x<TX+TW-6);
-      const sub=inWaterZone?phys.subFrac:0;
-      const V_disp=state.V*sub;                       /* سم³ */
-      const F_b=((state.liquidRho*V_disp)/1000)*9.8;  /* نيوتن */
-      const W_app=Math.max(0,W_air-F_b);
-      const eqSub=clamp(state.mat.rho/state.liquidRho,0,1);
-      return {m,W_air,sub,V_disp,F_b,W_app,eqSub,inWaterZone};
-    }
-
-    function hookBottomForTension(tension){
-      const stretch=clamp(tension/18,0,1);
-      /* topY=26, sy=33, sh=72 -> hookBottom=33+72+8+stretch*12 */
-      return 33+72+8+stretch*12;
-    }
-
-    /* علاقة أرخميدس اللحظية المغلقة بين موضع الجسم ومنسوب الماء المزاح */
-    function instantSubAndSurf(yCenter){
-      const bot=yCenter+BH/2;
-      const sub=clamp((bot-SURF_BASE)/(BH-MAX_RISE),0,1);
-      const wY=SURF_BASE-MAX_RISE*sub;
-      return {sub,wY};
-    }
-
-    const phys={
-      x:HOME_X, y:210, vx:0, vy:0,
-      angle:0, vAngle:0,
-      dragging:false, dragOffX:0, dragOffY:0,
-      inTank:false, wasSubmerged:false,
-      waterRise:0, hydroY:HS_BASE,
-      bubbleTimer:0, subFrac:0,
-      time:0, scaleStretch:0,
-      hydroHighlight:0
-    };
-
-    function syncHomeRestY(){
-      const W_air=(state.mat.rho*state.V/1000)*9.8;
-      phys.x=HOME_X;
-      phys.y=hookBottomForTension(W_air)+15+BH/2;
-    }
-    syncHomeRestY();
-
-    function currentWaterSurfaceY(){ return SURF_BASE - phys.waterRise; }
-
-    let scaleBtn=null;
-    function setScaleMode(on){
-      state.scaleMode=on;
-      if(scaleBtn){
-        scaleBtn.textContent=on?"⚖️ إزالة الميزان (إفلات حر)":"⚖️ تعليق بالميزان النابض";
-        scaleBtn.classList.toggle("primary",on);
-      }
-    }
-
-    function resetBlock(){
-      setScaleMode(false);
-      syncHomeRestY();
-      phys.vx=0; phys.vy=0; phys.angle=0; phys.vAngle=0;
-      phys.inTank=false; phys.wasSubmerged=false;
-      phys.subFrac=0;
-      state.inWater=false; state.dropped=false;
-      report();
-    }
-
-    function dropIntoTank(){
-      state.dropped=true; state.inWater=true;
-      if(state.mat.rho>=2.5) state.triedMetal=true;
-      phys.inTank=true;
-      phys.x=clamp(phys.x,TX+14+BW/2,TX+TW-18-BW/2);
-      if(phys.y>FLOOR_Y-BH/2) phys.y=FLOOR_Y-BH/2;
-      if(!state.scaleMode && phys.y<TY) phys.y=TY;
-      report();
-    }
-
-    function syncBlockAtTankCenter(){
-      phys.x=state.scaleMode?SCALE_TANK_X:(TX+TW/2-6);
-      if(!phys.inTank){
-        phys.y=TY+12;
-        phys.vy=0; phys.vx=0;
-        dropIntoTank();
-      } else if(state.scaleMode){
-        phys.x=SCALE_TANK_X;
-      }
-    }
-
-    function report(){
-      const mt=computeMetrics();
-      const status=state.mat.rho<state.liquidRho?"يطفو":state.mat.rho>state.liquidRho?"يغوص":"معلّق";
-      ctx.setReadings([
-        {k:"الكتلة m",v:fmt(mt.m,0),u:"جم"},
-        {k:"الحجم V",v:fmt(state.V,0),u:"سم³"},
-        {k:"الكثافة ρ = m÷V",v:fmt(state.mat.rho,2),u:"جم/سم³"},
-        {k:"كثافة السائل",v:fmt(state.liquidRho,2),u:"جم/سم³"},
-        {k:"الجزء المغمور",v:fmt((mt.inWaterZone?mt.sub:mt.eqSub)*100,0),u:"%"},
-        {k:"الوزن في الهواء",v:fmt(mt.W_air,2),u:"نيوتن"},
-        {k:"الوزن الظاهري",v:fmt(mt.inWaterZone?mt.W_app:mt.W_air,2),u:"نيوتن"},
-        {k:"الحالة",v:status}
-      ]);
-    }
-
-    /* ---------- تحديث الفيزياء بـ delta time ---------- */
-    function stepPhysics(dt){
-      phys.time+=dt;
-      if(phys.hydroHighlight>0) phys.hydroHighlight=Math.max(0,phys.hydroHighlight-dt);
-
-      /* أمواج السطح */
-      if(!reducedMotion){
-        for(let i=1;i<WAVE_N-1;i++){
-          const lap=waveU[i-1]-2*waveU[i]+waveU[i+1];
-          waveV[i]+=(lap*190 - waveU[i]*14)*dt;
-          waveV[i]*=Math.pow(.18,dt);
-        }
-        for(let i=1;i<WAVE_N-1;i++){
-          waveU[i]=clamp(waveU[i]+waveV[i]*dt,-18,18);
-        }
-      } else {
-        waveU.fill(0); waveV.fill(0);
-      }
-
-      /* موجات السطح الدائرية 3D */
-      for(let i=0;i<MAX_RIPPLES;i++){
-        const rp=ripples[i];
-        if(!rp.active) continue;
-        rp.rx+=rp.speed*dt;
-        rp.ry=rp.rx*.24;
-        rp.alpha-=dt*.62;
-        if(rp.alpha<=0 || rp.rx>TW*.46) rp.active=false;
-      }
-
-      /* الهيدرومتر */
-      const targetHydroY=HS_BASE - (state.liquidRho-1)*105;
-      phys.hydroY=lerp(phys.hydroY,targetHydroY,1-Math.exp(-8*dt));
-
-      /* حركة الجسم */
-      if(!phys.dragging && phys.inTank){
-        const subSteps=4;
-        const h=dt/subSteps;
-        for(let s=0;s<subSteps;s++){
-          const st=instantSubAndSurf(phys.y);
-          const curWY=st.wY;
-          const sub=st.sub;
-          phys.subFrac=sub;
-          phys.waterRise=MAX_RISE*sub;
-
-          if(sub>0.03 && !phys.wasSubmerged){
-            phys.wasSubmerged=true;
-            const imp=clamp(Math.abs(phys.vy)/360,.28,1.2);
-            spawnSplash(phys.x,curWY,imp);
-            disturbWave(phys.x,imp*95);
-            for(let k=0;k<6;k++) spawnBubble(phys.x+(Math.random()-.5)*BW*.65,curWY+10+Math.random()*14);
-            phys.vAngle+=(Math.random()-.5)*1.4*imp;
-          } else if(sub===0){
-            phys.wasSubmerged=false;
-          }
-
-          const G_ACC=960;
-          let ay=0;
-          if(state.scaleMode){
-            phys.x=lerp(phys.x,SCALE_TANK_X,1-Math.exp(-10*h));
-            const targetY = state.mat.rho < state.liquidRho
-              ? (SURF_BASE - BH/2 + (BH-MAX_RISE)*(state.mat.rho/state.liquidRho))
-              : clamp(SURF_BASE - MAX_RISE + BH/2 + 26, TY+40, FLOOR_Y-BH/2-14);
-            ay=(targetY-phys.y)*38 - phys.vy*11;
-          } else {
-            const fRatio=(state.liquidRho*sub)/state.mat.rho;
-            ay=G_ACC*(1-fRatio);
-            const drag=sub>0 ? (0.6 + 8.8*sub + 0.004*Math.abs(phys.vy)) : 0.12;
-            ay-=phys.vy*drag;
-          }
-
-          if(reducedMotion){
-            const eqY=state.mat.rho<state.liquidRho ? (SURF_BASE - BH/2 + (BH-MAX_RISE)*(state.mat.rho/state.liquidRho))
-              : Math.abs(state.mat.rho-state.liquidRho)<0.005 ? (SURF_BASE-MAX_RISE+FLOOR_Y)/2
-              : FLOOR_Y-BH/2;
-            phys.y=lerp(phys.y,clamp(eqY,TY+BH/2,FLOOR_Y-BH/2),1-Math.exp(-10*h));
-            phys.vy=0; phys.angle=0;
-          } else {
-            phys.vy+=ay*h;
-            phys.y+=phys.vy*h;
-
-            if(phys.y+BH/2>=FLOOR_Y){
-              phys.y=FLOOR_Y-BH/2;
-              if(phys.vy>22){
-                const rest=state.mat.kind==="rubber"?0.28:0.16;
-                phys.vy=-phys.vy*rest;
-                phys.vAngle*=.4;
-                if(Math.abs(phys.vy)>45) spawnBubble(phys.x+(Math.random()-.5)*40,FLOOR_Y-6);
-              } else {
-                phys.vy=0;
-              }
-            }
-            if(phys.y-BH/2<TY+4){ phys.y=TY+4+BH/2; if(phys.vy<0) phys.vy=0; }
-
-            phys.vAngle+=(-phys.angle*24 - phys.vAngle*(4.5+5*sub))*h;
-            phys.angle=clamp(phys.angle+phys.vAngle*h,-.28,.28);
-          }
-
-          if(sub>0.15 && Math.abs(phys.vy)>35){
-            phys.bubbleTimer+=h;
-            if(phys.bubbleTimer>.07){
-              phys.bubbleTimer=0;
-              spawnBubble(phys.x+(Math.random()-.5)*BW*.7, phys.y+BH*.2);
-            }
-          }
-        }
-        const fin=instantSubAndSurf(phys.y);
-        phys.subFrac=fin.sub;
-        phys.waterRise=MAX_RISE*fin.sub;
-      } else if(phys.dragging){
-        if(phys.x>TX+6&&phys.x<TX+TW-6){
-          const st=instantSubAndSurf(phys.y);
-          if(st.sub>0.03 && !phys.wasSubmerged){
-            phys.wasSubmerged=true;
-            spawnSplash(phys.x,st.wY,.35);
-            disturbWave(phys.x,32);
-          } else if(st.sub===0){
-            phys.wasSubmerged=false;
-          }
-          phys.subFrac=st.sub;
-          phys.waterRise=lerp(phys.waterRise,MAX_RISE*st.sub,1-Math.exp(-18*dt));
-        } else {
-          phys.wasSubmerged=false;
-          phys.subFrac=0;
-          phys.waterRise=lerp(phys.waterRise,0,1-Math.exp(-14*dt));
-        }
-      } else {
-        phys.subFrac=0;
-        phys.waterRise=lerp(phys.waterRise,0,1-Math.exp(-14*dt));
-        const targetY=hookBottomForTension(computeMetrics().W_air)+15+BH/2;
-        phys.y=lerp(phys.y,targetY,1-Math.exp(-14*dt));
-      }
-
-      /* تمدد الميزان النابض */
-      const mt=computeMetrics();
-      const targetTension=(!phys.inTank && !phys.dragging) ? mt.W_air : (state.scaleMode ? mt.W_app : 0);
-      phys.scaleStretch=lerp(phys.scaleStretch,clamp(targetTension/18,0,1),1-Math.exp(-12*dt));
-
-      /* جسيمات الترشيش */
-      for(let i=0;i<MAX_SPLASH;i++){
-        const p=splashes[i];
-        if(!p.active) continue;
-        p.vy+=720*dt;
-        p.x+=p.vx*dt; p.y+=p.vy*dt;
-        p.alpha-=dt*1.15;
-        if(p.y>currentWaterSurfaceY()+4||p.alpha<=0||p.x<TX+6||p.x>TX+TW-10) p.active=false;
-      }
-
-      /* الفقاعات */
-      const surfLim=currentWaterSurfaceY()+3;
-      for(let i=0;i<MAX_BUBBLES;i++){
-        const b=bubbles[i];
-        if(!b.active) continue;
-        b.y+=b.vy*dt;
-        b.x+=Math.sin(phys.time*5+b.ph)*16*dt;
-        if(b.y<=surfLim) b.active=false;
-      }
-    }
-
-    /* ---------- رسم الخلفية وطاولة المختبر 2.5D ---------- */
-    function drawBackground(){
-      /* جدار المختبر بإضاءة نهارية دافئة */
-      const wall=c.createLinearGradient(0,0,0,BENCH_TOP_Y);
-      wall.addColorStop(0,"#eef7fb");
-      wall.addColorStop(.7,"#dbeaf2");
-      wall.addColorStop(1,"#c8dce7");
-      c.fillStyle=wall; c.fillRect(0,0,W,BENCH_TOP_Y);
-
-      /* نافذة مخبرية ناعمة بالخلفية مع حزمة ضوء */
-      c.save();
-      c.fillStyle="rgba(255,255,255,.32)";
-      rrPath(c,430,22,260,150,12); c.fill();
-      c.strokeStyle="rgba(180,210,225,.45)"; c.lineWidth=3; c.stroke();
-      c.beginPath(); c.moveTo(560,22); c.lineTo(560,172); c.moveTo(430,97); c.lineTo(690,97); c.stroke();
-      const sun=c.createLinearGradient(460,22,680,BENCH_TOP_Y);
-      sun.addColorStop(0,"rgba(255,252,238,.28)");
-      sun.addColorStop(1,"rgba(255,252,238,0)");
-      c.fillStyle=sun;
-      c.beginPath(); c.moveTo(430,22); c.lineTo(690,22); c.lineTo(760,BENCH_TOP_Y); c.lineTo(290,BENCH_TOP_Y); c.closePath(); c.fill();
-      c.restore();
-
-      /* سطح الطاولة بالمنظور (Slate / Phenolic Lab Bench) */
-      const bTop=c.createLinearGradient(0,BENCH_TOP_Y,0,BENCH_FRONT_Y);
-      bTop.addColorStop(0,"#8faab6");
-      bTop.addColorStop(.55,"#7592a0");
-      bTop.addColorStop(1,"#5b7886");
-      c.fillStyle=bTop; c.fillRect(0,BENCH_TOP_Y,W,BENCH_FRONT_Y-BENCH_TOP_Y);
-
-      /* انعكاس خفيف للضوء على سطح الطاولة */
-      const ref=c.createLinearGradient(320,BENCH_TOP_Y,680,BENCH_FRONT_Y);
-      ref.addColorStop(0,"rgba(255,255,255,0)");
-      ref.addColorStop(.5,"rgba(220,244,252,.14)");
-      ref.addColorStop(1,"rgba(255,255,255,0)");
-      c.fillStyle=ref; c.fillRect(0,BENCH_TOP_Y,W,BENCH_FRONT_Y-BENCH_TOP_Y);
-
-      /* الحافة الأمامية للطاولة */
-      const bEdge=c.createLinearGradient(0,BENCH_FRONT_Y,0,H);
-      bEdge.addColorStop(0,"#4b6572");
-      bEdge.addColorStop(.18,"#3a525e");
-      bEdge.addColorStop(1,"#293b44");
-      c.fillStyle=bEdge; c.fillRect(0,BENCH_FRONT_Y,W,H-BENCH_FRONT_Y);
-      c.fillStyle="rgba(255,255,255,.22)"; c.fillRect(0,BENCH_FRONT_Y,W,2);
-    }
-
-    /* ---------- رسم أسطوانة الهيدرومتر 3D ---------- */
-    function drawHydrometer(){
-      const cx=HX+HW/2, baseY=HY+HH;
-
-      /* ظل الأسطوانة على الطاولة */
-      c.fillStyle="rgba(16,38,50,.28)";
-      c.beginPath(); c.ellipse(cx+4,baseY+4,HW*.64,8,0,0,Math.PI*2); c.fill();
-
-      /* قاعدة زجاجية سميكة للأسطوانة */
-      c.fillStyle="rgba(182,226,238,.55)";
-      c.beginPath(); c.ellipse(cx,baseY,HW*.58,7,0,0,Math.PI*2); c.fill();
-      c.strokeStyle="#6ca4b6"; c.lineWidth=1.8; c.stroke();
-
-      /* السائل داخل الأسطوانة */
-      const ly=HS_BASE;
-      const isOil=state.liquidRho<0.92, isDense=state.liquidRho>1.12;
-      const wGr=c.createLinearGradient(HX,ly,HX+HW,baseY-4);
-      if(isOil){
-        wGr.addColorStop(0,"rgba(246,210,112,.82)"); wGr.addColorStop(1,"rgba(176,126,34,.94)");
-      } else if(isDense){
-        wGr.addColorStop(0,"rgba(82,202,218,.82)"); wGr.addColorStop(1,"rgba(14,104,122,.94)");
-      } else {
-        wGr.addColorStop(0,"rgba(110,214,244,.82)"); wGr.addColorStop(1,"rgba(18,106,148,.94)");
-      }
-      c.save();
-      rrPath(c,HX+5,HY+6,HW-10,HH-10,8);
-      c.clip();
-      c.fillStyle=wGr;
-      c.fillRect(HX+4,ly,HW-8,baseY-ly);
-      /* سطح علوي إهليلجي 3D للسائل داخل الأسطوانة */
-      c.fillStyle="rgba(220,248,255,.45)";
-      c.beginPath(); c.ellipse(cx,ly,HW/2-5,5,0,0,Math.PI*2); c.fill();
-      c.strokeStyle="rgba(255,255,255,.85)"; c.lineWidth=1.6; c.stroke();
-      c.restore();
-
-      /* جسم الهيدرومتر الزجاجي */
-      const hy=phys.hydroY;
-      c.save();
-      const bulbGr=c.createRadialGradient(cx-4,hy+30,2,cx,hy+34,15);
-      bulbGr.addColorStop(0,"#ffffff"); bulbGr.addColorStop(.65,"#e6f2f6"); bulbGr.addColorStop(1,"#a9c3ce");
-      c.fillStyle=bulbGr; c.strokeStyle="#47616e"; c.lineWidth=1.5;
-      c.beginPath(); c.arc(cx,hy+34,13.5,0,Math.PI*2); c.fill(); c.stroke();
-      /* كريات رصاص دقيقة في القاعدة */
-      c.fillStyle="#3c4c56";
-      for(let p=0;p<5;p++){
-        c.beginPath(); c.arc(cx-5+p*2.5,hy+40+(p%2)*2,2.1,0,Math.PI*2); c.fill();
-      }
-      /* ساق الهيدرومتر مع شريط ملون للتدريج */
-      rrPath(c,cx-4.5,hy-62,9,85,4.5);
-      c.fillStyle="#fdfdf6"; c.fill(); c.stroke();
-      c.fillStyle="#d4e9f5"; c.fillRect(cx-3,hy-54,6,22);
-      c.fillStyle="#e2f4dc"; c.fillRect(cx-3,hy-32,6,22);
-      for(let i=0;i<=6;i++){
-        const ty=hy-52+i*11.5;
-        c.strokeStyle=i===4?"#c0392b":"#47616e";
-        c.lineWidth=i===4?2.2:1.1;
-        c.beginPath(); c.moveTo(cx-4,ty); c.lineTo(cx+4,ty); c.stroke();
-      }
-      c.restore();
-
-      /* خط القراءة الأحمر */
-      c.strokeStyle="#c0392b"; c.lineWidth=2.3;
-      c.beginPath(); c.moveTo(cx-17,ly); c.lineTo(cx+17,ly); c.stroke();
-
-      /* جدران الزجاج الأسطواني 3D + شفة علوية إهليلجية */
-      c.save();
-      const glGr=c.createLinearGradient(HX,0,HX+HW,0);
-      glGr.addColorStop(0,"rgba(255,255,255,.45)");
-      glGr.addColorStop(.16,"rgba(255,255,255,.06)");
-      glGr.addColorStop(.82,"rgba(255,255,255,.04)");
-      glGr.addColorStop(1,"rgba(255,255,255,.32)");
-      c.fillStyle=glGr;
-      c.fillRect(HX+4,HY+6,HW-8,HH-10);
-      c.strokeStyle="#6ca4b6"; c.lineWidth=2.4;
-      c.beginPath(); c.moveTo(HX+4,HY+6); c.lineTo(HX+4,baseY-4);
-      c.moveTo(HX+HW-4,HY+6); c.lineTo(HX+HW-4,baseY-4); c.stroke();
-      /* شفة علوية إهليلجية */
-      c.fillStyle="rgba(225,248,255,.35)";
-      c.beginPath(); c.ellipse(cx,HY+6,HW/2-4,6,0,0,Math.PI*2); c.fill(); c.stroke();
-      c.restore();
-
-      /* عدسة تكبير عند الضغط على الهيدرومتر */
-      if(phys.hydroHighlight>0){
-        c.save();
-        const op=Math.min(1,phys.hydroHighlight*2);
-        c.globalAlpha=op;
-        rrPath(c,cx-48,ly-34,96,24,10);
-        c.fillStyle="#ffffff"; c.fill();
-        c.strokeStyle="#c0392b"; c.lineWidth=1.8; c.stroke();
-        c.fillStyle="#c0392b"; c.font="800 12px 'Segoe UI',Tahoma,sans-serif";
-        c.textAlign="center"; c.textBaseline="middle";
-        c.fillText("السطح: "+fmt(state.liquidRho,2),cx,ly-22);
-        c.restore();
-      }
-
-      /* التسمية والبطاقة السفلية */
-      c.fillStyle="#125870"; c.font="800 14.5px 'Segoe UI',Tahoma,sans-serif";
-      c.textAlign="center"; c.textBaseline="alphabetic";
-      c.fillText("هيدرومتر",cx,HY-10);
-
-      rrPath(c,8,400,140,25,12);
-      c.fillStyle="rgba(255,255,255,.94)"; c.fill();
-      c.strokeStyle="#8abccf"; c.lineWidth=1.4; c.stroke();
-      c.fillStyle="#0e5b73"; c.font="800 12.5px 'Segoe UI',Tahoma,sans-serif";
-      c.textBaseline="middle";
-      c.fillText(fmt(state.liquidRho,2)+" جم/سم³",78,413);
-    }
-
-    /* ---------- رسم الحامل المعدني والميزان النابض 3D ---------- */
-    function drawSpringScale(){
-      const mt=computeMetrics();
-      const sx=state.scaleMode?SCALE_TANK_X:HOME_X;
-      const rodX=state.scaleMode?SCALE_ROD_X:HOME_ROD_X;
-      const topY=26, baseY=368;
-
-      /* قاعدة الحامل المعدنية بالمنظور */
-      c.fillStyle="rgba(14,34,46,.30)";
-      c.beginPath(); c.ellipse(rodX+3,baseY+5,34,7,0,0,Math.PI*2); c.fill();
-      const baseGr=c.createLinearGradient(rodX-30,baseY-8,rodX+30,baseY+4);
-      baseGr.addColorStop(0,"#5f7480"); baseGr.addColorStop(.5,"#889ea9"); baseGr.addColorStop(1,"#3a4d57");
-      c.fillStyle=baseGr;
-      rrPath(c,rodX-30,baseY-6,60,11,5); c.fill();
-
-      /* العمود المعدني المصقول */
-      const mGr=c.createLinearGradient(rodX-4,0,rodX+4,0);
-      mGr.addColorStop(0,"#6c818d"); mGr.addColorStop(.45,"#f4f8fa"); mGr.addColorStop(.75,"#9bb0bc"); mGr.addColorStop(1,"#4d606b");
-      c.fillStyle=mGr;
-      c.fillRect(rodX-4,topY,8,baseY-topY-4);
-
-      /* الذراع الأفقي والمشبك النحاسي */
-      c.fillStyle="#516672";
-      c.fillRect(Math.min(rodX,sx)-4,topY,Math.abs(sx-rodX)+8,7);
-      c.fillStyle="#d4a038";
-      rrPath(c,rodX-7,topY-3,14,13,3); c.fill();
-
-      /* جسم الميزان الأسطواني الشفاف */
-      const sy=topY+7, sh=72, sw=30;
-      c.save();
-      rrPath(c,sx-sw/2,sy,sw,sh,8);
-      const scGr=c.createLinearGradient(sx-sw/2,0,sx+sw/2,0);
-      scGr.addColorStop(0,"#e8f1f5"); scGr.addColorStop(.35,"#ffffff"); scGr.addColorStop(.75,"#f0f6f8"); scGr.addColorStop(1,"#b9ccd4");
-      c.fillStyle=scGr; c.fill();
-      c.strokeStyle="#47616e"; c.lineWidth=1.8; c.stroke();
-
-      /* غطاء معدني علوي وسفلي للميزان */
-      c.fillStyle="#5d727e";
-      rrPath(c,sx-sw/2-1,sy,sw+2,8,4); c.fill();
-      rrPath(c,sx-sw/2-1,sy+sh-7,sw+2,7,3); c.fill();
-
-      /* تدريج النيوتن */
-      for(let i=0;i<=5;i++){
-        const ty=sy+14+i*10;
-        c.strokeStyle="#5c7480"; c.lineWidth=1.1;
-        c.beginPath(); c.moveTo(sx-11,ty); c.lineTo(sx-4,ty); c.stroke();
-      }
-
-      /* النابض الحلزوني بظل 3D */
-      const springLen=15+phys.scaleStretch*34;
-      const coils=7;
-      c.lineCap="round";
-      for(let i=0;i<coils;i++){
-        const y0=sy+8+(springLen*i/coils), y1=sy+8+(springLen*(i+1)/coils);
-        c.strokeStyle="#708590"; c.lineWidth=2.2;
-        c.beginPath(); c.moveTo(sx-5,y0); c.lineTo(sx+5,(y0+y1)/2); c.stroke();
-        c.strokeStyle="#273942"; c.lineWidth=2.2;
-        c.beginPath(); c.moveTo(sx+5,(y0+y1)/2); c.lineTo(sx-5,y1); c.stroke();
-      }
-
-      /* مؤشر القراءة الأحمر */
-      c.fillStyle="#c0392b";
-      rrPath(c,sx-12,sy+7+springLen-2,24,4,2); c.fill();
-
-      /* خطاف التعليق */
-      const hookBottom=sy+sh+8+phys.scaleStretch*12;
-      c.strokeStyle="#47616e"; c.lineWidth=2.3;
-      c.beginPath(); c.moveTo(sx,sy+8+springLen); c.lineTo(sx,hookBottom);
-      c.arc(sx-3,hookBottom+4,4,0,Math.PI); c.stroke();
-
-      /* خيط ربط متين يربط الخطاف بحلقة القطعة في منتصف الوجه العلوي 3D */
-      if((!phys.inTank && !phys.dragging) || (state.scaleMode && (phys.inTank || phys.dragging))){
-        c.strokeStyle="rgba(42,60,68,.85)"; c.lineWidth=1.8;
-        c.beginPath(); c.moveTo(sx,hookBottom+8); c.lineTo(phys.x+DX/2,phys.y-BH/2-DY/2); c.stroke();
-      }
-
-      /* شارة القراءة الرقمية */
-      const attached=(!phys.inTank && !phys.dragging) || (state.scaleMode && (phys.inTank || phys.dragging));
-      const shownW=!attached?0:(mt.inWaterZone?mt.W_app:mt.W_air);
-      const badgeW=state.scaleMode?116:92, badgeH=state.scaleMode?48:40;
-      const bxBadge=state.scaleMode?(sx-badgeW-20):(sx+18);
-      const badgeY=state.scaleMode?40:(sy+15);
-      rrPath(c,bxBadge,badgeY,badgeW,badgeH,10);
-      c.fillStyle="rgba(255,255,255,.96)"; c.fill();
-      c.strokeStyle="#7fb2c2"; c.lineWidth=1.5; c.stroke();
-      c.fillStyle="#47616e"; c.font="700 11px 'Segoe UI',Tahoma,sans-serif";
-      c.textAlign="center"; c.textBaseline="middle";
-      if(state.scaleMode){
-        c.fillText("في الهواء: "+fmt(mt.W_air,2)+" N",bxBadge+badgeW/2,badgeY+15);
-        c.fillStyle="#0e7c86"; c.font="900 13.5px 'Segoe UI',Tahoma,sans-serif";
-        c.fillText("الظاهري: "+fmt(shownW,2)+" N",bxBadge+badgeW/2,badgeY+35);
-      } else {
-        c.fillText(attached?"الوزن بالهواء":"الميزان فارغ",bxBadge+badgeW/2,badgeY+13);
-        c.fillStyle="#0e7c86"; c.font="900 13.5px 'Segoe UI',Tahoma,sans-serif";
-        c.fillText(fmt(shownW,2)+" N",bxBadge+badgeW/2,badgeY+30);
-      }
-      c.restore();
-
-      /* ظل القطعة على سطح الطاولة في وضع البداية */
-      if(!phys.inTank && !phys.dragging){
-        c.fillStyle="rgba(16,38,50,.22)";
-        c.beginPath(); c.ellipse(HOME_X+4,baseY+4,40,7,0,0,Math.PI*2); c.fill();
-      }
-    }
-
-    /* ---------- حساب ارتفاع الموجة عند أي X ---------- */
-    function waveYAt(x,baseY,layer){
-      const t=clamp((x-(TX+6))/(TW-12),0,1);
-      const fIdx=t*(WAVE_N-1);
-      const i0=Math.floor(fIdx), i1=Math.min(WAVE_N-1,i0+1);
-      const frac=fIdx-i0;
-      const dyn=lerp(waveU[i0],waveU[i1],frac);
-      const amb=reducedMotion?0:Math.sin(phys.time*(layer===1?2.1:2.9)+t*11+(layer===1?0:1.9))*(layer===1?1.8:1.2);
-      const edgeDist=Math.min(t,1-t);
-      const meniscus=edgeDist<0.048 ? -4.5*Math.pow(1-edgeDist/0.048,2) : 0;
-      return baseY+dyn+amb+meniscus;
-    }
-
-    /* ---------- رسم جسم المادة 3D بدون نص ---------- */
-    function drawBlockBody(clippedUnderwater){
-      const img=getMatCanvas(state.mat);
-      c.save();
-      c.translate(phys.x,phys.y);
-      c.rotate(phys.angle);
-
-      /* حلقة معدنية علوية للتعليق على الوجه العلوي 3D */
-      c.strokeStyle="#c9932f"; c.lineWidth=2.4;
-      c.beginPath(); c.arc(DX/2,-BH/2-DY/2,4.5,0,Math.PI*2); c.stroke();
-
-      c.drawImage(img,-SPR_OX-BW/2,-SPR_OY-BH/2);
-
-      if(clippedUnderwater){
-        /* تظليل مائي بارد على الوجه الأمامي والعمق المغمور */
-        c.fillStyle="rgba(12,96,138,.30)";
-        rrPath(c,-BW/2,-BH/2,BW,BH,7); c.fill();
-      }
-
-      if(!clippedUnderwater && ctx.mode==="steps" && ctx.stepIndex===1 && !state.dropped && !reducedMotion){
-        const pulse=.5+.5*Math.sin(phys.time*5.5);
-        rrPath(c,-BW/2-6,-BH/2-DY-4,BW+DX+12,BH+DY+10,12);
-        c.strokeStyle="rgba(233,161,59,"+(0.45+pulse*0.5)+")";
-        c.lineWidth=3.5; c.stroke();
-      }
-      c.restore();
-    }
-
-    /* ---------- رسم اسم المادة مرة واحدة غير مقسوم ---------- */
-    function drawBlockLabel(){
-      c.save();
-      c.translate(phys.x,phys.y);
-      c.rotate(phys.angle);
-      c.font="800 13.5px 'Segoe UI',Tahoma,sans-serif";
-      const tw=Math.min(BW-6,c.measureText(state.mat.name).width+14);
-      rrPath(c,-tw/2,-11,tw,22,7);
-      c.fillStyle="rgba(255,255,255,.88)"; c.fill();
-      c.strokeStyle="rgba(20,56,74,.20)"; c.lineWidth=1; c.stroke();
-      c.fillStyle="#143342";
-      c.textAlign="center"; c.textBaseline="middle";
-      c.fillText(state.mat.name,0,1);
-      c.restore();
-    }
-
-    /* ---------- رسم أسهم القوى ---------- */
-    function drawArrow(x,y1,y2,color,label,side){
-      const len=Math.abs(y2-y1);
-      if(len<10) return;
-      const dir=y2>y1?1:-1;
-      c.save();
-      c.strokeStyle=color; c.fillStyle=color; c.lineWidth=4; c.lineCap="round";
-      c.beginPath(); c.moveTo(x,y1); c.lineTo(x,y2-dir*9); c.stroke();
-      c.beginPath();
-      c.moveTo(x,y2);
-      c.lineTo(x-7,y2-dir*12);
-      c.lineTo(x+7,y2-dir*12);
-      c.closePath(); c.fill();
-
-      c.font="800 12px 'Segoe UI',Tahoma,sans-serif";
-      const tw=c.measureText(label).width+14;
-      const ly=clamp((y1+y2)/2, TY+22, FLOOR_Y-44);
-      let rx=side>0?(x+10):(x-10-tw);
-      rx=clamp(rx,TX+10,TX+TW-10-tw);
-      rrPath(c,rx,ly-11,tw,22,8);
-      c.fillStyle="rgba(255,255,255,.95)"; c.fill();
-      c.strokeStyle=color; c.lineWidth=1.4; c.stroke();
-      c.fillStyle=color; c.textAlign="center"; c.textBaseline="middle";
-      c.fillText(label,rx+tw/2,ly+1);
-      c.restore();
-    }
-
-    /* ---------- رسم الحوض 2.5D + الأشعة الضوئية + الكاوستيك + المسطرة ---------- */
-    function drawTank(){
-      const wY=currentWaterSurfaceY();
-      const bx0=TX+12, bx1=TX+TW-12;
-
-      /* ظل الحوض على الطاولة بالمنظور */
-      c.fillStyle="rgba(14,34,46,.30)";
-      c.beginPath(); c.ellipse(TX+TW/2+6,FLOOR_Y+11,TW*.52,10,0,0,Math.PI*2); c.fill();
-
-      /* الجدار الزجاجي الخلفي والحواف الجانبية بالمنظور */
-      c.save();
-      c.fillStyle="rgba(235,248,252,.34)";
-      c.beginPath();
-      c.moveTo(TX+4,TY); c.lineTo(bx0,TY-TDY); c.lineTo(bx1,TY-TDY); c.lineTo(TX+TW-4,TY);
-      c.lineTo(TX+TW-4,FLOOR_Y); c.lineTo(TX+4,FLOOR_Y); c.closePath(); c.fill();
-      /* خطوط الزوايا الخلفية للحوض */
-      c.strokeStyle="rgba(108,164,182,.42)"; c.lineWidth=1.5;
-      c.beginPath();
-      c.moveTo(bx0,TY-TDY); c.lineTo(bx0,FLOOR_Y-TDY); c.lineTo(bx1,FLOOR_Y-TDY); c.lineTo(bx1,TY-TDY);
-      c.moveTo(TX+4,FLOOR_Y); c.lineTo(bx0,FLOOR_Y-TDY);
-      c.moveTo(TX+TW-4,FLOOR_Y); c.lineTo(bx1,FLOOR_Y-TDY);
-      c.stroke();
-      c.restore();
-
-      /* قص داخل الحوض */
-      c.save();
-      rrPath(c,TX+6,TY-TDY,TW-12,TH+TDY-8,10);
-      c.clip();
-
-      const isOil=state.liquidRho<0.92, isDense=state.liquidRho>1.12;
-
-      /* 1) سطح الماء العلوي ثلاثي الأبعاد (3D Water Surface Plane) */
-      c.save();
-      const surfGr=c.createLinearGradient(0,wY-TDY,0,wY);
-      if(isOil){
-        surfGr.addColorStop(0,"rgba(255,232,162,.68)"); surfGr.addColorStop(1,"rgba(246,210,112,.82)");
-      } else if(isDense){
-        surfGr.addColorStop(0,"rgba(155,238,244,.68)"); surfGr.addColorStop(1,"rgba(82,202,218,.84)");
-      } else {
-        surfGr.addColorStop(0,"rgba(182,238,252,.70)"); surfGr.addColorStop(1,"rgba(102,208,240,.84)");
-      }
-      c.fillStyle=surfGr;
-      c.beginPath();
-      c.moveTo(bx0,wY-TDY); c.lineTo(bx1,wY-TDY);
-      for(let x=TX+TW-6;x>=TX+6;x-=8) c.lineTo(x,waveYAt(x,wY,2));
-      c.closePath(); c.fill();
-
-      /* خط المنيسكس الخلفي والموجات الدائرية المنتشرة على السطح 3D */
-      c.strokeStyle="rgba(255,255,255,.55)"; c.lineWidth=1.5;
-      c.beginPath(); c.moveTo(bx0,wY-TDY); c.lineTo(bx1,wY-TDY); c.stroke();
-      for(let i=0;i<MAX_RIPPLES;i++){
-        const rp=ripples[i];
-        if(!rp.active) continue;
-        c.strokeStyle="rgba(255,255,255,"+rp.alpha+")";
-        c.lineWidth=1.8;
-        c.beginPath(); c.ellipse(rp.x,wY-TDY*.48,rp.rx,rp.ry,0,0,Math.PI*2); c.stroke();
-      }
-      c.restore();
-
-      /* 2) عمود الماء الأمامي بتدرج امتصاص الضوء */
-      const wGr=c.createLinearGradient(0,wY,0,FLOOR_Y+4);
-      if(isOil){
-        wGr.addColorStop(0,"rgba(248,214,118,.78)"); wGr.addColorStop(.5,"rgba(218,170,58,.86)"); wGr.addColorStop(1,"rgba(154,108,22,.94)");
-      } else if(isDense){
-        wGr.addColorStop(0,"rgba(86,208,220,.76)"); wGr.addColorStop(.45,"rgba(30,148,168,.86)"); wGr.addColorStop(1,"rgba(10,78,96,.95)");
-      } else {
-        wGr.addColorStop(0,"rgba(102,210,242,.74)"); wGr.addColorStop(.45,"rgba(38,154,202,.85)"); wGr.addColorStop(1,"rgba(12,78,116,.95)");
-      }
-      c.fillStyle=wGr;
-      c.beginPath();
-      c.moveTo(TX+6,waveYAt(TX+6,wY,1));
-      for(let x=TX+14;x<=TX+TW-6;x+=8) c.lineTo(x,waveYAt(x,wY,1));
-      c.lineTo(TX+TW-6,FLOOR_Y+8); c.lineTo(TX+6,FLOOR_Y+8); c.closePath(); c.fill();
-
-      /* 3) حزم ضوء حجمية (Volumetric God Rays) تنكسر داخل الماء */
-      c.save();
-      c.beginPath();
-      c.moveTo(TX+6,waveYAt(TX+6,wY,1));
-      for(let x=TX+14;x<=TX+TW-6;x+=8) c.lineTo(x,waveYAt(x,wY,1));
-      c.lineTo(TX+TW-6,FLOOR_Y+8); c.lineTo(TX+6,FLOOR_Y+8); c.closePath();
-      c.clip();
-
-      for(let i=0;i<4;i++){
-        const rx=TX+60+i*68+(reducedMotion?0:Math.sin(phys.time*.8+i)*14);
-        const rGr=c.createLinearGradient(rx,wY,rx-50,FLOOR_Y);
-        rGr.addColorStop(0,"rgba(218,250,255,.16)");
-        rGr.addColorStop(1,"rgba(218,250,255,0)");
-        c.fillStyle=rGr;
-        c.beginPath();
-        c.moveTo(rx-14,wY); c.lineTo(rx+22,wY);
-        c.lineTo(rx-28,FLOOR_Y); c.lineTo(rx-74,FLOOR_Y);
-        c.closePath(); c.fill();
-      }
-
-      /* 4) شبكة كاوستيك متداخلة على أرضية الحوض ثلاثية الأبعاد */
-      for(let i=0;i<8;i++){
-        const cx=TX+26+i*42+(reducedMotion?0:Math.sin(phys.time*1.35+i*1.6)*14);
-        const cy=FLOOR_Y-4-(i%2)*4;
-        const rx=19+Math.sin(i*2.1+(reducedMotion?0:phys.time*1.9))*5.5;
-        const cGr=c.createRadialGradient(cx,cy,1,cx,cy,rx);
-        cGr.addColorStop(0,"rgba(220,252,255,.52)");
-        cGr.addColorStop(.5,"rgba(170,238,255,.20)");
-        cGr.addColorStop(1,"rgba(170,238,255,0)");
-        c.fillStyle=cGr;
-        c.beginPath(); c.ellipse(cx,cy,rx,6,0,0,Math.PI*2); c.fill();
-      }
-      c.restore();
-
-      /* 5) ظل الجسم على سطح الماء وقاع الحوض */
-      const insideHoriz=phys.x>TX&&phys.x<TX+TW;
-      if(insideHoriz){
-        const distSurf=Math.abs((phys.y+BH/2)-wY);
-        if(phys.y<wY+BH*.65){
-          const opS=clamp(.24 - distSurf/440,.05,.24);
-          c.fillStyle="rgba(10,50,70,"+opS+")";
-          c.beginPath(); c.ellipse(phys.x+3,wY-2,BW*.48*(1+distSurf/340),5.5,0,0,Math.PI*2); c.fill();
-        }
-        const distFloor=Math.max(0,FLOOR_Y-(phys.y+BH/2));
-        const opF=clamp(.38 - distFloor/650,.08,.38);
-        c.fillStyle="rgba(6,32,48,"+opF+")";
-        c.beginPath(); c.ellipse(phys.x+4,FLOOR_Y-3,BW*.52+distFloor*.08,6.5,0,0,Math.PI*2); c.fill();
-      }
-
-      /* 6) الجزء المغمور من الجسم داخل الماء (إزاحة انكسار + تظليل مائي) */
-      if(insideHoriz && phys.y+BH/2 > wY-4){
-        c.save();
-        c.beginPath();
-        c.moveTo(TX+6,waveYAt(TX+6,wY,1));
-        for(let x=TX+14;x<=TX+TW-6;x+=8) c.lineTo(x,waveYAt(x,wY,1));
-        c.lineTo(TX+TW-6,FLOOR_Y+8); c.lineTo(TX+6,FLOOR_Y+8); c.closePath();
-        c.clip();
-
-        const refractShift=3.6+(reducedMotion?0:Math.sin(phys.time*3.2)*.65);
-        c.translate(refractShift,1.1);
-        c.scale(1.018,.982);
-        drawBlockBody(true);
-        c.restore();
-      }
-
-      /* 7) الفقاعات الصاعدة */
-      for(let i=0;i<MAX_BUBBLES;i++){
-        const b=bubbles[i];
-        if(!b.active) continue;
-        c.fillStyle="rgba(235,252,255,"+b.alpha+")";
-        c.strokeStyle="rgba(255,255,255,.92)";
-        c.lineWidth=.9;
-        c.beginPath(); c.arc(b.x,b.y,b.r,0,Math.PI*2); c.fill(); c.stroke();
-      }
-
-      /* 8) خط المنيسكس الأمامي المضيء + جسيمات الترشيش */
-      c.strokeStyle="rgba(255,255,255,.90)";
-      c.lineWidth=2.5;
-      c.beginPath();
-      c.moveTo(TX+6,waveYAt(TX+6,wY,1));
-      for(let x=TX+14;x<=TX+TW-6;x+=8) c.lineTo(x,waveYAt(x,wY,1));
-      c.stroke();
-
-      for(let i=0;i<MAX_SPLASH;i++){
-        const p=splashes[i];
-        if(!p.active) continue;
-        c.fillStyle="rgba(175,238,255,"+p.alpha+")";
-        c.beginPath(); c.arc(p.x,p.y,p.r,0,Math.PI*2); c.fill();
-      }
-
-      /* شارة حجم الماء المزاح أسفل يسار الحوض */
-      if(phys.waterRise>1){
-        rrPath(c,TX+12,FLOOR_Y-32,126,23,8);
-        c.fillStyle="rgba(255,255,255,.92)"; c.fill();
-        c.strokeStyle="#8ac4d6"; c.lineWidth=1.2; c.stroke();
-        c.fillStyle="#0e6a82"; c.font="800 12px 'Segoe UI',Tahoma,sans-serif";
-        c.textAlign="center"; c.textBaseline="middle";
-        c.fillText("الإزاحة: +"+Math.round(phys.subFrac*state.V)+" سم³",TX+75,FLOOR_Y-20);
-      }
-
-      c.restore(); /* نهاية قص الحوض */
-
-      /* 9) الجزء الجاف فوق سطح الماء (أو خارج الحوض) */
-      c.save();
-      if(insideHoriz && phys.y+BH/2 > wY-4){
-        c.beginPath();
-        c.moveTo(0,0);
-        c.lineTo(W,0);
-        c.lineTo(W,wY);
-        c.lineTo(TX+TW-6,wY);
-        for(let x=TX+TW-6;x>=TX+6;x-=8) c.lineTo(x,waveYAt(x,wY,1));
-        c.lineTo(TX+6,wY);
-        c.lineTo(0,wY);
-        c.closePath();
-        c.clip();
-      }
-      if(!(insideHoriz && phys.y-BH/2 > wY+4)){
-        drawBlockBody(false);
-      }
-      c.restore();
-
-      /* اسم المادة مرة واحدة غير مقسوم */
-      drawBlockLabel();
-
-      /* 10) جدران الزجاج الأمامية السميكة والمنظور واللمعان */
-      c.save();
-      /* قاعدة زجاجية سميكة مخضرة قليلاً مثل الزجاج المقسّى */
-      rrPath(c,TX+2,FLOOR_Y,TW-4,11,5);
-      c.fillStyle="rgba(164,218,228,.65)"; c.fill();
-      c.strokeStyle="#5e99ac"; c.lineWidth=1.8; c.stroke();
-
-      /* حواف جانبية سميكة + حافة علوية بالمنظور */
-      c.strokeStyle="rgba(154,212,226,.65)"; c.lineWidth=6; c.lineJoin="round";
-      c.beginPath();
-      c.moveTo(TX+4,TY); c.lineTo(TX+4,FLOOR_Y+6);
-      c.moveTo(TX+TW-4,TY); c.lineTo(TX+TW-4,FLOOR_Y+6);
-      c.stroke();
-      c.strokeStyle="#5d96a8"; c.lineWidth=2.2;
-      c.beginPath();
-      c.moveTo(TX+4,TY); c.lineTo(TX+4,FLOOR_Y+6); c.lineTo(TX+TW-4,FLOOR_Y+6); c.lineTo(TX+TW-4,TY);
-      c.moveTo(TX+4,TY); c.lineTo(bx0,TY-TDY); c.lineTo(bx1,TY-TDY); c.lineTo(TX+TW-4,TY);
-      c.stroke();
-
-      /* انعكاسات ضوئية ناعمة على الواجهة الزجاجية */
-      c.strokeStyle="rgba(255,255,255,.72)"; c.lineWidth=4; c.lineCap="round";
-      c.beginPath(); c.moveTo(TX+14,TY+16); c.lineTo(TX+14,FLOOR_Y-16); c.stroke();
-      c.strokeStyle="rgba(255,255,255,.42)"; c.lineWidth=2.4;
-      c.beginPath(); c.moveTo(TX+TW-14,TY+22); c.lineTo(TX+TW-14,FLOOR_Y-22); c.stroke();
-      c.strokeStyle="rgba(255,255,255,.80)"; c.lineWidth=2;
-      c.beginPath(); c.moveTo(TX+14,TY+1); c.lineTo(TX+TW-14,TY+1); c.stroke();
-      c.restore();
-
-      /* 11) مسطرة تدريج خارجية على يمين الحوض */
-      const rx0=TX+TW+8;
-      for(let vol=400;vol<=600;vol+=50){
-        const ry=SURF_BASE-((vol-400)/200)*MAX_RISE;
-        const maj=vol%100===0;
-        c.strokeStyle="#355563";
-        c.lineWidth=maj?2:1.2;
-        c.beginPath(); c.moveTo(rx0,ry); c.lineTo(rx0+(maj?12:7),ry); c.stroke();
-        if(maj){
-          c.fillStyle="#143a4d"; c.font="800 12px 'Segoe UI',Tahoma,sans-serif";
-          c.textAlign="left"; c.textBaseline="middle";
-          c.fillText(String(vol),rx0+16,ry);
-        }
-      }
-      c.fillStyle="#47616e"; c.font="700 11.5px 'Segoe UI',Tahoma,sans-serif";
-      c.textAlign="center"; c.textBaseline="middle";
-      c.fillText("سم³",rx0+26,SURF_BASE-MAX_RISE-22);
-
-      const dispVol=400+Math.round(phys.subFrac*state.V);
-      c.fillStyle="#e2703a";
-      c.beginPath(); c.moveTo(rx0-1,wY); c.lineTo(rx0+10,wY-5); c.lineTo(rx0+10,wY+5); c.closePath(); c.fill();
-
-      /* 12) عنوان الحوض */
-      c.fillStyle="#155d78"; c.font="800 14.5px 'Segoe UI',Tahoma,sans-serif"; c.textBaseline="alphabetic";
-      if(state.scaleMode){
-        c.textAlign="right";
-        c.fillText("خزان الماء ("+dispVol+" سم³)",TX+TW-4,22);
-      } else {
-        c.textAlign="center";
-        c.fillText("خزان الماء ("+dispVol+" سم³) — اسحب القطعة هنا",TX+TW/2+10,TY-22);
-      }
-
-      /* 13) أسهم القوى الاختيارية */
-      if(state.showForces){
-        const mt=computeMetrics();
-        const fScale=20;
-        const wLen=clamp(mt.W_air*fScale,18,88);
-        const bLen=clamp(mt.F_b*fScale,18,88);
-        drawArrow(phys.x-BW/2-12,phys.y,phys.y+wLen,"#c0392b","الوزن "+fmt(mt.W_air,2)+" N",-1);
-        if(mt.F_b>0.01){
-          drawArrow(phys.x+BW/2+DX+12,phys.y,phys.y-bLen,"#0e7c86","الدفع "+fmt(mt.F_b,2)+" N",1);
-        }
-      }
-    }
-
-    /* ---------- حلقة الرسم الرئيسية (requestAnimationFrame + delta time) ---------- */
-    let lastReportTime=0;
-    ctx.onTick((dt)=>{
-      stepPhysics(dt);
-
-      c.setTransform(dpr,0,0,dpr,0,0);
-      c.clearRect(0,0,W,H);
-      drawBackground();
-      drawHydrometer();
-      drawSpringScale();
-      drawTank();
-
-      if(phys.time-lastReportTime>.08){
-        lastReportTime=phys.time;
+    paintBlock();
+    const drag=ctx.drag(block,{base:HOME,bounds:[-190,-150,470,190],
+      onMove(){ state.inWater=false; },
+      onDrop(x,y){
+        const px=HOME.x+x, py=HOME.y+y;
+        if(px>TX+10&&px<TX+TW-10&&py>SURF-40&&py<TY+TH){
+          state.dropped=true; state.inWater=true;
+          if(state.mat.rho>=2.5) state.triedMetal=true;
+          if(state.mat.rho<1){ targetY=SURF+ 60*state.mat.rho - 30 + 8; targetY=SURF - 30 + 60*state.mat.rho;
+            ctx.msg(state.mat.name+": كثافته "+fmt(state.mat.rho,2)+" جم/سم³ أقل من الماء (١) فيطفو، وينغمر منه جزء يساوي نسبة الكثافتين.","ok"); }
+          else if(state.mat.rho===1){ targetY=240; ctx.msg("كثافة القطعة تساوي كثافة الماء فتبقى معلّقة في وسطه.","info"); }
+          else { targetY=TY+TH-36; ctx.msg(state.mat.name+": كثافته "+fmt(state.mat.rho,2)+" جم/سم³ أكبر من الماء (١) فيغوص إلى القاع.","warn"); }
+          animY={from:py,to:targetY,t:0};
+        } else { drag.setPos(0,0); targetY=HOME.y; animY=null; state.inWater=false; }
         report();
-      }
+      }});
+    drag.setPos(0,0);
+    block.setAttribute("transform","translate("+HOME.x+","+HOME.y+")");
+    ctx.onTick(dt=>{
+      if(animY){ animY.t+=dt*1.6; const k=animY.t>=1?1:1-Math.pow(1-animY.t,3);
+        const y=lerp(animY.from,animY.to,k); const p=drag.getPos(); drag.setPos(p.x, y-HOME.y);
+        if(animY.t>=1) animY=null; }
     });
-
-    /* ---------- التفاعل بالفأرة واللمس ---------- */
-    function toCanvas(e){
-      const rect=canvas.getBoundingClientRect();
-      return {
-        x:(e.clientX-rect.left)*(W/rect.width),
-        y:(e.clientY-rect.top)*(H/rect.height)
-      };
-    }
-
-    canvas.addEventListener("pointerdown",e=>{
-      const p=toCanvas(e);
-      if(p.x>=HX-8 && p.x<=HX+HW+8 && p.y>=HY-10 && p.y<=HY+HH+10){
-        state.readHydro=true;
-        phys.hydroHighlight=2.5;
-        ctx.msg("قراءة الهيدرومتر: الخط الأحمر عند سطح السائل يشير إلى كثافة = "+fmt(state.liquidRho,2)+" جم/سم³.","ok");
-        return;
-      }
-      if(Math.abs(p.x-phys.x)<=BW/2+16 && Math.abs(p.y-phys.y)<=BH/2+16){
-        /* عند التمسك بالقطعة أثناء وضع الميزان: اسمح بتحريكها رأسيًا لقياس الوزن الظاهري عند أي عمق! */
-        phys.dragging=true;
-        phys.dragOffX=phys.x-p.x;
-        phys.dragOffY=phys.y-p.y;
-        phys.vx=0; phys.vy=0; phys.angle=0; phys.vAngle=0;
-        canvas.setPointerCapture(e.pointerId);
-        canvas.style.cursor="grabbing";
-        e.preventDefault();
-      }
-    });
-
-    canvas.addEventListener("pointermove",e=>{
-      const p=toCanvas(e);
-      if(phys.dragging){
-        let nx=state.scaleMode?SCALE_TANK_X:clamp(p.x+phys.dragOffX,BW/2+10,TX+TW-BW/2-DX-6);
-        let ny=clamp(p.y+phys.dragOffY,state.scaleMode?TY+24:(BH/2+12),FLOOR_Y-BH/2);
-        if(!state.scaleMode && ny>TY && nx>TX-14){
-          nx=clamp(nx,TX+12+BW/2,TX+TW-16-BW/2);
-        }
-        const dx=nx-phys.x;
-        phys.angle=clamp(dx*0.015,-.18,.18);
-        phys.x=nx; phys.y=ny;
-        if(!state.scaleMode){ phys.inTank=false; state.inWater=false; }
-        report();
-        e.preventDefault();
-      } else {
-        const onBlock=Math.abs(p.x-phys.x)<=BW/2+12 && Math.abs(p.y-phys.y)<=BH/2+12;
-        const onHydro=p.x>=HX && p.x<=HX+HW && p.y>=HY && p.y<=HY+HH;
-        canvas.style.cursor=onBlock?"grab":(onHydro?"pointer":"default");
-      }
-    });
-
-    function endDrag(){
-      if(!phys.dragging) return;
-      phys.dragging=false;
-      canvas.style.cursor="grab";
-      if(state.scaleMode){
-        phys.inTank=true;
-        dropIntoTank();
-        report();
-        return;
-      }
-      if(phys.x>TX+6 && phys.x<TX+TW-6 && phys.y<FLOOR_Y){
-        dropIntoTank();
-        if(state.mat.rho<state.liquidRho){
-          ctx.msg(state.mat.name+": كثافته "+fmt(state.mat.rho,2)+" جم/سم³ أقل من السائل ("+fmt(state.liquidRho,2)+") فيطفو بنسبة انغمار "+fmt((state.mat.rho/state.liquidRho)*100,0)+"٪.","ok");
-        } else if(Math.abs(state.mat.rho-state.liquidRho)<0.005){
-          ctx.msg(state.mat.name+": كثافته تساوي كثافة السائل ("+fmt(state.liquidRho,2)+" جم/سم³) فيبقى معلّقًا!","info");
-        } else {
-          ctx.msg(state.mat.name+": كثافته "+fmt(state.mat.rho,2)+" جم/سم³ أكبر من السائل ("+fmt(state.liquidRho,2)+") فيغوص إلى القاع.","warn");
-        }
-      } else {
-        resetBlock();
-      }
-    }
-    canvas.addEventListener("pointerup",endDrag);
-    canvas.addEventListener("pointercancel",endDrag);
-
-    /* ---------- أدوات التحكم والجدول والرسم البياني ---------- */
+    /* التحكم */
     ctx.chips(MATS.map(m=>({label:m.name,value:m})),0,(v)=>{
-      state.mat=v; state.picked=true;
-      if(state.scaleMode){
-        phys.vy=0;
-        if(v.rho>=2.5) state.triedMetal=true;
-        syncBlockAtTankCenter();
-        report();
-      } else {
-        resetBlock();
-      }
+      state.mat=v; state.picked=true; state.inWater=false; state.dropped=false;
+      paintBlock(); drag.setPos(0,0); animY=null; report();
       ctx.msg("اخترت "+v.name+": الكتلة = "+fmt(v.rho*state.V,0)+" جم، الحجم = ٢٠٠ سم³، الكثافة = "+fmt(v.rho,2)+" جم/سم³. توقّع أولًا ثم اسحبها إلى الماء.","info");
     });
-
-    ctx.slider({label:"كثافة السائل ρₛ",min:.70,max:1.40,step:.05,val:1.00,dec:2,unit:"جم/سم³",on(v){
-      state.liquidRho=v;
-      report();
-    }});
-
-    const btnRow=document.createElement("div");
-    btnRow.style.cssText="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0";
-    ctx.controls.appendChild(btnRow);
-
-    ctlBtn(btnRow,"💧 إسقاط / إخراج","",()=>{
-      if(phys.inTank){ resetBlock(); ctx.msg("أُخرجت القطعة إلى منصة الميزان.","info"); }
-      else { syncBlockAtTankCenter(); ctx.msg("أُسقطت قطعة "+state.mat.name+" داخل الحوض.","info"); }
-    });
-
-    const forceBtn=ctlBtn(btnRow,"📊 إظهار أسهم القوى","",()=>{
-      state.showForces=!state.showForces;
-      forceBtn.textContent=state.showForces?"📊 إخفاء أسهم القوى":"📊 إظهار أسهم القوى";
-      forceBtn.classList.toggle("primary",state.showForces);
-    });
-
-    scaleBtn=ctlBtn(btnRow,"⚖️ تعليق بالميزان النابض","",()=>{
-      setScaleMode(!state.scaleMode);
-      if(state.scaleMode){
-        syncBlockAtTankCenter();
-        ctx.msg("القطعة معلّقة بالميزان النابض داخل السائل: اسحبها لأعلى/أسفل أو قارن الوزن الظاهري بالوزن في الهواء.","info");
-      }
-      report();
-    });
-
-    const tbl=ctx.table(["المادة","الكتلة (جم)","الحجم (سم³)","الكثافة (جم/سم³)","في السائل"]);
-    const chart=ctx.chart({xLabel:"كثافة المادة (جم/سم³)",yLabel:"نسبة الانغمار (%)",xMin:0,xMax:9.5,yMin:0,yMax:100,yDec:0,xDec:1,color:"#2563eb"});
-
+    const tbl=ctx.table(["المادة","الكتلة (جم)","الحجم (سم³)","الكثافة (جم/سم³)","في الماء"]);
     ctx.btn("تسجيل النتيجة","primary",()=>{
-      const subPct=clamp((state.mat.rho/state.liquidRho)*100,0,100);
-      const stTxt=state.mat.rho<state.liquidRho?"يطفو ("+fmt(subPct,0)+"٪)":Math.abs(state.mat.rho-state.liquidRho)<0.005?"معلّق":"يغوص";
-      tbl.addRow([state.mat.name,fmt(state.mat.rho*state.V,0),"200",fmt(state.mat.rho,2),stTxt],state.mat.name+"_"+fmt(state.liquidRho,2));
-      chart.add(state.mat.rho,subPct);
-      ctx.msg("سُجّلت نتيجة "+state.mat.name+" في الجدول والرسم البياني.","ok");
+      tbl.addRow([state.mat.name,fmt(state.mat.rho*state.V,0),"200",fmt(state.mat.rho,2),state.mat.rho<1?"يطفو":"يغوص"],state.mat.name);
+      ctx.msg("سُجّلت نتيجة "+state.mat.name+" في الجدول.","ok");
     });
-
+    function report(){
+      ctx.setReadings([
+        {k:"الكتلة m",v:fmt(state.mat.rho*state.V,0),u:"جم"},
+        {k:"الحجم V",v:"200",u:"سم³"},
+        {k:"الكثافة ρ = m÷V",v:fmt(state.mat.rho,2),u:"جم/سم³"},
+        {k:"كثافة الماء",v:"1.00",u:"جم/سم³"},
+        {k:"الحالة",v:state.mat.rho<1?"يطفو":state.mat.rho>1?"يغوص":"معلّق"}
+      ]);
+    }
     report();
   }
 });
@@ -4216,5 +2883,54 @@ EXPERIMENTS.push({
 })();
 
 </script>
+<style>
+.v39split{display:flex;gap:0;align-items:stretch;border-radius:18px;overflow:hidden;border:3px solid #fff;
+  box-shadow:0 10px 22px rgba(20,60,120,.35);margin-bottom:12px;position:relative;min-height:118px}
+.v39half{flex:1 1 0;transition:flex-grow .65s cubic-bezier(.3,1,.4,1);padding:10px 10px 12px;position:relative;overflow:hidden}
+.v39half.surf{background:linear-gradient(180deg,#bfe9ff,#5fb8ec 70%,#2f8fd0)}
+.v39half.deep{background:linear-gradient(180deg,#124a86,#0a2c58 60%,#051a38)}
+.v39split.swapped .v39half.surf{flex-grow:.5}
+.v39split.swapped .v39half.deep{flex-grow:1.7}
+.v39split:not(.swapped) .v39half.surf{flex-grow:1.7}
+.v39split:not(.swapped) .v39half.deep{flex-grow:.5}
+.v39tag{display:inline-block;font-weight:900;font-size:14px;border-radius:99px;padding:2px 12px;margin-bottom:5px}
+.v39half.surf .v39tag{background:#fff;color:#0b5e8f;box-shadow:0 3px 7px rgba(0,60,100,.3)}
+.v39half.deep .v39tag{background:#0b2c52;color:#a5dcf7;border:2px solid #35c4e8}
+.v39half p{margin:0;font-size:12.5px;font-weight:700;line-height:1.75}
+.v39half.surf p{color:#083a5c}
+.v39half.deep p{color:#d6ecff}
+.v39art{font-size:23px;letter-spacing:5px;margin:2px 0 4px;white-space:nowrap}
+.v39swap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:42px;height:42px;border-radius:50%;
+  border:3px solid #fff;background:linear-gradient(180deg,#ffd94d,#f2a007);color:#5c3a00;font-size:19px;font-weight:900;cursor:pointer;
+  box-shadow:0 5px 12px rgba(0,0,0,.4);transition:transform .5s}
+.v39split.swapped .v39swap{transform:translate(-50%,-50%) rotate(180deg)}
+</style>
+<script>
+/* V39: split surface/depth scene inside the pressure experiment —
+   the comparison scene from the references: two illustrated halves
+   with a center swap control. Cosmetic only; experiment logic,
+   values and scoring untouched. */
+function v39swapSplit(btn) { var s = btn.closest(".v39split"); if (s) s.classList.toggle("swapped"); }
+(function () {
+  if (typeof openExperiment !== "function") return;
+  var orig = openExperiment;
+  window.openExperiment = function (mod) {
+    orig(mod);
+    try {
+      if (!mod || mod.id !== "pressure") return;
+      var stage = document.getElementById("stage"); if (!stage || !stage.parentNode) return;
+      if (document.getElementById("v39split")) return;
+      var d = document.createElement("div");
+      d.className = "v39split"; d.id = "v39split";
+      d.innerHTML =
+        '<div class="v39half surf"><span class="v39tag">🌤️ على السطح</span><div class="v39art">🪸 ⭐ 🐚</div><p>ضوء الشمس بيوصّل هنا والمية دافية، وضغط المية صغيّر — وعشان كده الكائنات كتير ومتنوعة.</p></div>' +
+        '<button class="v39swap" onclick="v39swapSplit(this)" title="بدّلي بين السطح والعمق">⇄</button>' +
+        '<div class="v39half deep"><span class="v39tag">🌊 عند العمق</span><div class="v39art">🐟 🫧 🦑</div><p>كل ما ننزل أعمق: الضوء بيقلّ والبرد بيزيد وضغط المية بيكبر جدًا، والكائنات هنا متكيّفة مع العمق.</p></div>';
+      stage.parentNode.insertBefore(d, stage);
+    } catch (e) {}
+  };
+})();
+</script>
+
 </body>
 </html>
