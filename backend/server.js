@@ -4,7 +4,10 @@
    السيرفر بيخدم الـ API على /api/* وبيخدم الواجهة الثابتة (index.html / lab.html / backend.js)
    من مجلد المشروع نفسه، فممكن تفتح http://localhost:3000/ على طول من غير سيرفر تاني.
    ملاحظة أمان: JWT_SECRET لازم يتغير في الإنتاج (متغير بيئة)، وقاعدة البيانات ملف oloom.db.
+   ضع السيكرت في backend/.env (انسخ backend/.env.example إلى backend/.env) —
+   الملف ده مش بيترفع على Git أبداً، ومتغير بيئة النظام يفوز عليه دائماً.
 */
+require("./load-env"); // يقرأ backend/.env أولاً (إن وُجد) قبل أي require يقرأ JWT_SECRET
 const path = require("path");
 const express = require("express");
 const cors = require("cors");
@@ -276,6 +279,11 @@ app.use((req, res) => res.status(404).json({ ok: false, error: "not_found" }));
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ ok: false, error: "server_error" }); });
 
 if (require.main === module) {
+  // تحذير واضح عند التشغيل بالسيكرت الافتراضي — لا يوقف السيرفر محلياً،
+  // لكنه يذكّرك قبل أي نشر عام (أي حد يعرف السيكرت الافتراضي يقدر يزوّر توكن).
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET === "oloom-dev-secret-change-me-in-production") {
+    console.log("⚠ تحذير: JWT_SECRET افتراضي — ضع سيكرت طويل عشوائي في backend/.env قبل النشر العام.");
+  }
   app.listen(PORT, () => console.log("علوم متكاملة backend شغال على http://localhost:" + PORT + "  —  API على /api/* والواجهة على /"));
 }
 module.exports = app;
