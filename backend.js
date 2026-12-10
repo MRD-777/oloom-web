@@ -20,8 +20,10 @@
     var p = qs("api");
     if (p) { try { localStorage.setItem("oloom_api_base", p); } catch (e) {} return p.replace(/\/$/, ""); }
     try { var s = localStorage.getItem("oloom_api_base"); if (s) return s.replace(/\/$/, ""); } catch (e) {}
-    // لو الواجهة متخدمة من نفس السيرفر (بورت 3000) استخدم نفس الأصل، غير كده localhost:3000
-    if (window.location.protocol && window.location.protocol.indexOf("http") === 0 && window.location.port === "3000") return window.location.origin;
+    // لو الواجهة متخدمة من نفس السيرفر استخدم نفس الأصل (localhost:3000 أو أي استضافة عامة)،
+    // غير كده — لو الصفحة ملف محلي — ارجع لـ localhost:3000
+    var h = window.location.hostname || "";
+    if (window.location.protocol && window.location.protocol.indexOf("http") === 0 && (window.location.port === "3000" || (h !== "localhost" && h !== "127.0.0.1" && h !== ""))) return window.location.origin;
     return "http://localhost:3000";
   }
   var API = apiBase();

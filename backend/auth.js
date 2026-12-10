@@ -1,5 +1,6 @@
 "use strict";
 /* علوم متكاملة — JWT + bcryptjs + middlewares */
+require("./load-env"); // يقرأ backend/.env أولاً (إن وُجد) قبل قراءة JWT_SECRET
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { db, publicUser } = require("./db");
