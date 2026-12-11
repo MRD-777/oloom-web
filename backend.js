@@ -13,6 +13,7 @@
   var QUEUE_KEY = "oloom_sync_queue";
   var DEVICE_KEY = "oloom_device_id";
   var REF_KEY = "oloom_pending_ref";
+  var OWNER_KEY = "oloom_owner_id"; // id السيرفر لصاحب البيانات المحلية الحالية
   var SYNC_EXCLUDE = ["oloom_auth_token", "oloom_sync_queue", "oloom_api_base", "oloom_pending_ref", "oloom_device_id"];
 
   function qs(name) { try { return new URLSearchParams(window.location.search).get(name); } catch (e) { return null; } }
@@ -40,6 +41,22 @@
   }
   function setMsg(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
   function setSyncStatus(txt) { setMsg("oloomSyncStatus", txt); }
+
+  /* عزل بيانات الحسابات على نفس الجهاز: امسح كل مفاتيح oloom_* المحلية ما عدا
+     مفاتيح الجهاز والتوكن وكود الدعوة المعلّق. من غير المسح ده، حساب جديد
+     كان بيرث دروس ونقاط الحساب اللي قبله على نفس الجهاز، وبعدين يرفعها
+     للسيرفر باسمه — فالنقاط بتتلخبط ومكافأة الدعوة بتتدفع من غير ولا درس. */
+  function wipeLocalProgress() {
+    try {
+      var keep = {};
+      keep[TOKEN_KEY] = 1; keep[DEVICE_KEY] = 1; keep["oloom_api_base"] = 1; keep[REF_KEY] = 1;
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      keys.forEach(function (k) {
+        if (k && k.indexOf("oloom_") === 0 && !keep[k]) { try { localStorage.removeItem(k); } catch (e) {} }
+      });
+    } catch (e) {}
+  }
 
   // التقاط كود الدعوة من الرابط ?ref=CODE
   (function captureRef() {
@@ -177,6 +194,13 @@
   /* ---------- التسجيل / الدخول ---------- */
   function afterAuth(token, user) {
     setToken(token);
+    /* لو البيانات المحلية دي بتاعة حساب تاني (أو حساب قديم من قبل العزل)،
+       امسحها قبل أي رفع — وبعدين اسحب الحالة الصحيحة للحساب ده من السيرفر. */
+    var prevOwner = null;
+    try { prevOwner = localStorage.getItem(OWNER_KEY); } catch (e) {}
+    if (!prevOwner) { try { var su = lsGet("oloom_user", null); if (su && su.serverId) prevOwner = String(su.serverId); } catch (e) {} }
+    if (String(prevOwner || "") !== String(user.id)) wipeLocalProgress();
+    try { localStorage.setItem(OWNER_KEY, String(user.id)); } catch (e) {}
     var localUser = null;
     try { localUser = lsGet("oloom_user", null); } catch (e) {}
     var mergedUser = { role: user.role || "student", name: user.name, username: user.username || user.name, code: "", email: user.email, serverId: user.id, referral_code: user.referral_code };
@@ -236,7 +260,7 @@
         setAuthBusy(false);
         if (!res || !res.ok) { setMsg("oloomAuthMsg", '<div class="err">' + (res && res.message ? res.message : "حصل خطأ — اتأكد إن السيرفر شغال") + "</div>"); return; }
         try { localStorage.removeItem(REF_KEY); } catch (e) {}
-        setMsg("oloomAuthMsg", '<div class="ok">✅ اتعمل حسابك! أهلاً بيك 🎉' + (res.referral ? "<br>🎁 جاي بدعوة — كمّل أول درس وتاخد 50 نقطة" : "") + "</div>");
+        setMsg("oloomAuthMsg", '<div class="ok">✅ اتعمل حسابك! أهلاً بيك 🎉' + (res.referral ? "<br>🎁 جاي بدعوة — كمّل أول درس وتاخد 50 نقطة" : "") + (res.referral_blocked === "same_device" ? "<br>⚠️ سجّلت من نفس جهاز الداعي، فمفيش مكافأة دعوة على الحساب ده" : "") + "</div>");
         afterAuth(res.token, res.user);
       })
       .catch(function () { setAuthBusy(false); setMsg("oloomAuthMsg", '<div class="err">مش قادر أوصل للسيرفر — اتأكد إنه شغال على ' + API + "</div>"); });
@@ -252,7 +276,7 @@
     }
     if (!c.username || !c.password) { setMsg("oloomAuthMsg", '<div class="err">اكتب اليوزر نيم والباسورد</div>'); return; }
     setMsg("oloomAuthMsg", "⏳ جاري تسجيل الدخول…"); setAuthBusy(true);
-    api("/api/auth/login", { method: "POST", body: { username: c.username, password: c.password } })
+    api("/api/auth/login", { method: "POST", body: { username: c.username, password: c.password, deviceId: deviceId() } })
       .then(function (res) {
         setAuthBusy(false);
         if (!res || !res.ok) { setMsg("oloomAuthMsg", '<div class="err">' + (res && res.message ? res.message : "اليوزر نيم أو الباسورد غلط") + "</div>"); return; }
@@ -262,8 +286,7 @@
       .catch(function () { setAuthBusy(false); setMsg("oloomAuthMsg", '<div class="err">مش قادر أوصل للسيرفر — اتأكد إنه شغال على ' + API + "</div>"); });
   };
   window.oloomLogoutServer = function () {
-    setToken(null);
-    try { localStorage.removeItem(QUEUE_KEY); } catch (e) {}
+    /* الخروج بيعدّي على window.logout (الملفوف تحت) — هو اللي بيرفع المعلّق ويمسح بيانات الحساب */
     if (window.logout) { try { window.logout(); } catch (e) {} }
   };
 
@@ -275,7 +298,27 @@
   })();
   if (typeof window.logout === "function") {
     var origLogout = window.logout;
-    window.logout = function () { setToken(null); try { localStorage.removeItem(QUEUE_KEY); } catch (e) {} return origLogout.apply(this, arguments); };
+    window.logout = function () {
+      var ret = origLogout.apply(this, arguments); // بدّل الشاشة فوراً
+      /* في الخلفية: ارفع أي مزامنة معلّقة، وبعدين امسح بيانات الحساب المحلية
+         (دروس/نقاط/نتائج) عشان الحساب اللي يدخل بعدك على نفس الجهاز ميرثهاش.
+         لو مفيش نت والمزامنة معلّقة، سيب البيانات — الدخول الجاي لحساب تاني
+         هيمسحها قبل الرفع (فحص المالك في afterAuth). */
+      try {
+        var p = flushSync();
+        var done = function () {
+          try {
+            var q = lsGet(QUEUE_KEY, {});
+            if (!q || Object.keys(q).length === 0) wipeLocalProgress();
+            setToken(null);
+            try { localStorage.removeItem(QUEUE_KEY); } catch (e) {}
+          } catch (e) {}
+        };
+        if (p && p.then) { var to = setTimeout(done, 2500); p.then(function () { clearTimeout(to); done(); }, function () { clearTimeout(to); done(); }); }
+        else done();
+      } catch (e) { try { setToken(null); } catch (e2) {} }
+      return ret;
+    };
   }
 
   /* ---------- الدعوات / الصدارة / اليومية ---------- */

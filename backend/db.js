@@ -68,12 +68,22 @@ CREATE TABLE IF NOT EXISTS daily_claims (
   UNIQUE (user_id, claim_date)
 );
 CREATE INDEX IF NOT EXISTS idx_users_points ON users(points DESC);
+CREATE TABLE IF NOT EXISTS devices (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  device_id TEXT NOT NULL,
+  first_seen TEXT NOT NULL DEFAULT (datetime('now')),
+  last_seen TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, device_id)
+);
+CREATE INDEX IF NOT EXISTS idx_devices_device ON devices(device_id);
 CREATE INDEX IF NOT EXISTS idx_points_log_user ON points_log(user_id);
 CREATE INDEX IF NOT EXISTS idx_referrals_inviter ON referrals(inviter_id);
 `);
 
 // إصلاح ترقيعي آمن لو قاعدة قديمة بدون عمود device_id
 try { db.exec("ALTER TABLE users ADD COLUMN device_id TEXT;"); } catch (e) { /* موجود أصلاً */ }
+// إصلاح ترقيعي: عمود blocked في referrals (الدعوات الممنوعة لنفس الجهاز)
+try { db.exec("ALTER TABLE referrals ADD COLUMN blocked INTEGER NOT NULL DEFAULT 0;"); } catch (e) { /* موجود أصلاً */ }
 
 /* v3: عمود username الفريد + migration آمنة لقواعد v2 القديمة.
    (ALTER TABLE في SQLite لا يقبل UNIQUE على العمود الجديد، فالفرادة تُفرض
@@ -119,6 +129,30 @@ function uniqueReferralCode() {
   }
   return "OLOOM-" + Date.now().toString(36).toUpperCase();
 }
+/* ---------- سجل الأجهزة: كل الأجهزة اللي دخل منها كل حساب ----------
+   ده اللي بيقفل ثغرة الدعوة الذاتية بجد: الفحص القديم كان بيقارن جهاز
+   واحد بس (users.device_id) وبيتخطى الفحص خالص لو كان NULL (حسابات قديمة).
+   هنا بنسجّل كل جهاز عند التسجيل والدخول، والفحص بيقارن كل أجهزة الداعي
+   بكل أجهزة الجديد — في التسجيل وكمان تاني وقت صرف المكافأة. */
+function recordDevice(userId, deviceId) {
+  if (!userId || !deviceId) return;
+  deviceId = String(deviceId).trim().slice(0, 128);
+  if (!deviceId) return;
+  db.prepare("INSERT INTO devices (user_id, device_id) VALUES (?,?) ON CONFLICT(user_id, device_id) DO UPDATE SET last_seen = datetime('now')").run(userId, deviceId);
+  db.prepare("UPDATE users SET device_id = ? WHERE id = ? AND (device_id IS NULL OR TRIM(device_id) = '')").run(deviceId, userId);
+}
+function userDevices(userId) {
+  const set = new Set();
+  db.prepare("SELECT device_id FROM devices WHERE user_id = ?").all(userId).forEach((r) => { if (r.device_id) set.add(r.device_id); });
+  const u = db.prepare("SELECT device_id FROM users WHERE id = ?").get(userId);
+  if (u && u.device_id) set.add(u.device_id);
+  return set;
+}
+function devicesIntersect(userA, userB) {
+  const a = userDevices(userA), b = userDevices(userB);
+  for (const d of a) if (b.has(d)) return true;
+  return false;
+}
 function publicUser(u) {
   if (!u) return null;
   return {
@@ -162,4 +196,4 @@ function yesterdayStr() {
   return dt.toISOString().slice(0, 10);
 }
 
-module.exports = { db, genReferralCode, uniqueReferralCode, publicUser, addPoints, getProgress, setProgress, todayStr, yesterdayStr, ensureUsernames, usernameCandidate };
+module.exports = { db, genReferralCode, uniqueReferralCode, publicUser, addPoints, getProgress, setProgress, todayStr, yesterdayStr, ensureUsernames, usernameCandidate, recordDevice, userDevices, devicesIntersect };

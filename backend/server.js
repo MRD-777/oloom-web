@@ -11,7 +11,7 @@ require("./load-env"); // يقرأ backend/.env أولاً (إن وُجد) قب�
 const path = require("path");
 const express = require("express");
 const cors = require("cors");
-const { db, uniqueReferralCode, publicUser, addPoints, getProgress, setProgress, todayStr, yesterdayStr } = require("./db");
+const { db, uniqueReferralCode, publicUser, addPoints, getProgress, setProgress, todayStr, yesterdayStr, recordDevice, userDevices, devicesIntersect } = require("./db");
 const { hashPassword, verifyPassword, signToken, authRequired, requireTeacher } = require("./auth");
 
 const PORT = Number(process.env.PORT || 3000);
@@ -43,6 +43,13 @@ function tryPayReferralReward(userId) {
   const prog = getProgress(userId);
   const lessons = prog.oloom_lessons_done;
   if (!Array.isArray(lessons) || lessons.length < 1) return null; // لسه مخلّصش أول درس
+  /* فحص تاني وقت الصرف: لو الجديد دخل من جهاز الداعي في أي وقت (مثلاً سجّل
+     من جهاز تاني وبعدين دخل من جهاز الداعي)، المكافأة تتمنع وتتعلّم blocked
+     عشان متتدفعش بعدين. */
+  if (devicesIntersect(ref.inviter_id, userId)) {
+    db.prepare("UPDATE referrals SET blocked = 1 WHERE id = ?").run(ref.id);
+    return null;
+  }
   const invitee = db.prepare("SELECT name FROM users WHERE id = ?").get(userId);
   db.prepare("UPDATE referrals SET reward_paid = 1 WHERE id = ?").run(ref.id);
   const inviterPoints = addPoints(ref.inviter_id, 100, "referral_inviter:" + (invitee ? invitee.name : userId));
@@ -73,12 +80,15 @@ app.post("/api/auth/register", authRateLimit, (req, res) => {
   if (db.prepare("SELECT id FROM users WHERE email = ?").get(email)) {
     return res.status(409).json({ ok: false, error: "email_exists", message: "الإيميل ده مسجل قبل كده — جرّب تسجيل الدخول" });
   }
-  // منع الدعوة الذاتية / تكرار الجهاز: لو الجهاز هو جهاز الداعي نفسه، الدعوة تتلغي (بس التسجيل يكمل)
+  /* منع الدعوة الذاتية: الفحص القديم كان بيقارن users.device_id بس وبيتخطى
+     الفحص خالص لو device_id بتاع الداعي NULL (حسابات قديمة) — ودي كانت الثغرة.
+     دلوقتي الفحص بيقارن كل أجهزة الداعي المسجلة (جدول devices + device_id).
+     التسجيل نفسه بيكمل عادي، بس الدعوة بتتلغي ومن غير مكافأة. */
   let inviter = null, referralBlockedReason = null;
   if (referralCode) {
     inviter = db.prepare("SELECT * FROM users WHERE referral_code = ?").get(referralCode);
     if (!inviter) return res.status(400).json({ ok: false, error: "bad_referral", message: "كود الدعوة ده مش موجود" });
-    if (deviceId && inviter.device_id && inviter.device_id === deviceId) {
+    if (deviceId && userDevices(inviter.id).has(deviceId)) {
       referralBlockedReason = "same_device";
       inviter = null;
     }
@@ -89,6 +99,7 @@ app.post("/api/auth/register", authRateLimit, (req, res) => {
     "INSERT INTO users (username, name, email, password_hash, role, referral_code, referred_by, device_id) VALUES (?,?,?,?,?,?,?,?)"
   ).run(username, name, email, hashPassword(password), role, code, inviter ? inviter.id : null, deviceId);
   const user = db.prepare("SELECT * FROM users WHERE id = ?").get(info.lastInsertRowid);
+  if (deviceId) recordDevice(user.id, deviceId); // سجّل جهاز الحساب الجديد
   if (inviter) {
     db.prepare("INSERT OR IGNORE INTO referrals (inviter_id, invitee_id) VALUES (?,?)").run(inviter.id, user.id);
   }
@@ -105,6 +116,7 @@ app.post("/api/auth/login", authRateLimit, (req, res) => {
      فقط، دون إظهاره في الواجهة. */
   const identifier = String(req.body.username || req.body.login || req.body.email || "").trim();
   const password = String(req.body.password || "");
+  const deviceId = String(req.body.deviceId || "").trim() || null;
   let user = null;
   if (identifier.includes("@")) {
     user = db.prepare("SELECT * FROM users WHERE email = ?").get(identifier.toLowerCase());
@@ -115,6 +127,9 @@ app.post("/api/auth/login", authRateLimit, (req, res) => {
   if (!user || !verifyPassword(password, user.password_hash)) {
     return res.status(401).json({ ok: false, error: "bad_credentials", message: "اليوزر نيم أو الباسورد غلط" });
   }
+  /* ربط الجهاز بالحساب عند كل دخول — ده اللي بيملا سجل الأجهزة للحسابات
+     القديمة اللي device_id بتاعها فاضي، وبيقفل ثغرة الـ NULL. */
+  if (deviceId) recordDevice(user.id, deviceId);
   res.json({ ok: true, token: signToken(user), user: publicUser(user) });
 });
 
@@ -215,6 +230,7 @@ app.post("/api/referral/claim", authRequired, (req, res) => {
   if (!paid) {
     const ref = db.prepare("SELECT * FROM referrals WHERE invitee_id = ?").get(req.user.id);
     if (!ref) return res.json({ ok: true, paid: false, message: "مفيش دعوة معلّقة على حسابك" });
+    if (ref.blocked) return res.json({ ok: true, paid: false, message: "الدعوة دي اتمنعت لأنها من نفس جهاز الداعي" });
     if (ref.reward_paid) return res.json({ ok: true, paid: false, message: "المكافأة اتدفعت قبل كده" });
     return res.json({ ok: true, paid: false, message: "كمّل أول درس الأول وبعدين اطلب المكافأة" });
   }
