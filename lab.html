@@ -1210,17 +1210,20 @@ function thermometerEl(ctx, x, y, len){
 EXPERIMENTS.push({
   id:"density", st:"phys", title:"الكثافة والطفو — لماذا يطفو الخشب ويغوص الحديد؟",
   safety:"تعامل مع القطع المعدنية بحذر حتى لا تسقط على قدمك، وجفّف أي ماء ينسكب على الطاولة فورًا.",
-  goal:"قياس كتلة وحجم قطع من مواد مختلفة وحساب كثافتها ρ = m ÷ V، والتنبؤ بسلوكها في الماء (طفو/غوص) ومقارنة ذلك بكثافة الماء، وقراءة الهيدرومتر.",
-  conclusion:"الكثافة = الكتلة ÷ الحجم. الجسم الذي كثافته أقل من كثافة الماء (١ جم/سم³) يطفو، والذي كثافته أكبر يغوص، والذي يساويها يبقى معلّقًا. والهيدرومتر يقيس كثافة السائل مباشرة: يغوص أكثر في السائل الأقل كثافة.",
+  goal:"قياس كتلة القطعة بالميزان وحجمها، وحساب كثافتها ρ = m ÷ V، وملاحظة الجزء المنغمر وارتفاع منسوب الماء (حجم الماء المزاح وقوة الدفع)، وقراءة الهيدرومتر لكثافة السائل.",
+  conclusion:"الكثافة = الكتلة ÷ الحجم، وهي خاصية مميزة للمادة لا تتغير بتغيّر الحجم. الجزء المنغمر من الجسم الطافي = كثافته ÷ كثافة السائل، وحجم الماء المزاح يساوي حجم الجزء المنغمر، وقوة الدفع تساوي وزن الماء المزاح (مبدأ أرخميدس). الجسم يطفو إذا كانت كثافته أقل من كثافة السائل، ويغوص إذا كانت أكبر، ويبقى معلّقًا إذا تساوتا.",
   steps:[
-    {t:"اختر مادة من القائمة (مثل الخشب) ولاحظ كتلتها وحجمها وكثافتها المحسوبة.",done:s=>s.picked},
-    {t:"اسحب القطعة وأفلتها داخل خزان الماء، ولاحظ: هل تطفو أم تغوص؟",target:"block",done:s=>s.dropped},
-    {t:"جرّب مادة معدنية (الألومنيوم أو الحديد) وقارن سلوكها بسلوك الخشب.",done:s=>s.triedMetal},
-    {t:"انظر إلى الهيدرومتر في الأسطوانة واقرأ كثافة الماء عند سطح السائل.",done:s=>s.readHydro}
+    {t:"اختر مادة من القائمة وغيّر حجم القطعة بالمنزلق، وتوقّع أولًا: هل ستطفو أم تغوص؟",done:s=>s.picked},
+    {t:"اسحب القطعة إلى الميزان واقرأ كتلتها.",target:"balance",done:s=>s.weighed},
+    {t:"اسحب القطعة وأفلتها داخل خزان الماء، ولاحظ ارتفاع المنسوب والجزء المنغمر.",target:"block",done:s=>s.dropped},
+    {t:"سجّل النتيجة في الجدول والرسم البياني، ثم جرّب مادة أخرى.",done:s=>s.recorded},
+    {t:"اضغط على الهيدرومتر واقرأ كثافة السائل، وجرّب سائلًا آخر من القائمة.",done:s=>s.readHydro}
   ],
   quiz:[
     {q:"قطعة كتلتها ٢٤٠ جم وحجمها ٣٠٠ سم³، فكثافتها تساوي… وسلوكها في الماء…",opts:["١٫٢٥ جم/سم³ — تغوص","٠٫٨ جم/سم³ — تطفو","٠٫٨ جم/سم³ — تغوص","١٫٢٥ جم/سم³ — تطفو"],ans:1,why:"ρ = ٢٤٠ ÷ ٣٠٠ = ٠٫٨ جم/سم³ وهي أقل من كثافة الماء (١) فتطفو."},
     {q:"يطفو الجسم على الماء عندما تكون كثافته…",opts:["أكبر من كثافة الماء","أقل من كثافة الماء","مساوية لضعف كثافة الماء","صفرًا"],ans:1,why:"الطفو يحدث عندما تكون كثافة الجسم أقل من كثافة السائل."},
+    {q:"قطعة خشب كثافتها ٠٫٥ جم/سم³ تطفو على الماء، فالجزء المنغمر منها يساوي…",opts:["٢٥٪","٥٠٪","٧٥٪","١٠٠٪"],ans:1,why:"الجزء المنغمر = كثافة الجسم ÷ كثافة السائل = ٠٫٥ ÷ ١ = ٥٠٪."},
+    {q:"عند غمر قطعة حجمها ٢٠٠ سم³ بالكامل في الماء، فإن حجم الماء المزاح يساوي…",opts:["٠ سم³","١٠٠ سم³","٢٠٠ سم³","٤٠٠ سم³"],ans:2,why:"حجم الماء المزاح يساوي حجم الجزء المنغمر من الجسم (مبدأ أرخميدس)."},
     {q:"وحدة قياس الكثافة في هذه التجربة هي…",opts:["جم/سم³","نيوتن","سم³/جم","جم فقط"],ans:0,why:"الكثافة = الكتلة (جم) ÷ الحجم (سم³)."}
   ],
   mount(ctx){
@@ -1237,17 +1240,27 @@ EXPERIMENTS.push({
       {name:"حديد",rho:7.8,color:"#8fa3ad",dark:"#4c606b"},
       {name:"نحاس",rho:8.96,color:"#e89a5f",dark:"#a34d22"}
     ];
-    state.mat=MATS[0]; state.V=200; state.dropped=false; state.inWater=false;
+    const LIQS=[
+      {name:"ماء",rho:1.00,color:"#3fa9cf"},
+      {name:"ماء مالح",rho:1.05,color:"#2f8fb8"},
+      {name:"زيت",rho:0.92,color:"#d9b45b"},
+      {name:"كحول",rho:0.79,color:"#7cc7ea"}
+    ];
+    state.mat=MATS[0]; state.V=200; state.liq=LIQS[0];
+    state.dropped=false; state.inWater=false; state.weighed=false; state.recorded=false; state.readHydro=false; state.picked=false;
     drawBench(ctx);
-    /* خزان الماء */
-    const TX=400,TY=96,TW=320,TH=282, SURF=150;
-    liquidIn(ctx,TX+6,SURF,TW-12,TY+TH-6,"#3fa9cf");
+    /* ===== خزان الماء — سطح متحرك يرتفع بالماء المزاح ===== */
+    const TX=400,TY=96,TW=320,TH=282, SURF0=150, BOT=TY+TH-6;
+    let surfY=SURF0, surfTarget=SURF0, wavePh=Math.random()*6;
+    const waterPath=S("path",{fill:LIQS[0].color,opacity:.82,"pointer-events":"none"},root);
+    const waterTop=S("ellipse",{cx:TX+TW/2,cy:SURF0,rx:(TW-12)/2,ry:3.4,fill:"#ffffff",opacity:.30,"pointer-events":"none"},root);
+    const waterSurf=S("path",{fill:"none",stroke:"#ffffff","stroke-width":2,opacity:.55,"pointer-events":"none"},root);
     glassTank(ctx,TX,TY,TW,TH);
-    svgText(root,TX+TW/2,84,"خزان الماء — اسحب القطعة إلى هنا",{fill:"#1f7fa8","font-size":15.5});
-    for(let i=0;i<5;i++){ const y=SURF+ i*48; S("line",{x1:TX+TW-34,y1:y,x2:TX+TW-12,y2:y,stroke:"#47616e","stroke-width":1.6},root); }
-    /* أسطوانة الهيدرومتر */
+    const tankLabel=svgText(root,TX+TW/2,84,"خزان الماء — اسحب القطعة إلى هنا",{fill:"#1f7fa8","font-size":15.5});
+    for(let i=0;i<5;i++){ const y=SURF0+ i*48; S("line",{x1:TX+TW-34,y1:y,x2:TX+TW-12,y2:y,stroke:"#47616e","stroke-width":1.6},root); }
+    /* ===== أسطوانة الهيدرومتر ===== */
     const HX=96,HY=120,HW=74,HH=258, HS=176;
-    liquidIn(ctx,HX+4,HS,HW-8,HY+HH-5,"#3fa9cf");
+    const cylLiq=liquidIn(ctx,HX+4,HS,HW-8,HY+HH-5,LIQS[0].color);
     glassTank(ctx,HX,HY,HW,HH);
     const hydro=S("g",null,root);
     S("rect",{x:HX+HW/2-4,y:HS-58,width:8,height:86,rx:4,fill:"#fdfdf6",stroke:"#47616e","stroke-width":1.6},hydro);
@@ -1255,65 +1268,168 @@ EXPERIMENTS.push({
     S("circle",{cx:HX+HW/2,cy:HS+38,r:7,fill:"#5d707a"},hydro);
     for(let i=0;i<5;i++){ const y=HS-50+i*13; S("line",{x1:HX+HW/2-4,y1:y,x2:HX+HW/2+4,y2:y,stroke:"#c0392b","stroke-width":1.4},hydro); }
     S("line",{x1:HX+HW/2-16,y1:HS,x2:HX+HW/2+16,y2:HS,stroke:"#c0392b","stroke-width":2.4},hydro);
-    svgText(root,HX+HW/2,404,"هيدرومتر: القراءة عند سطح السائل = ١٫٠٠ جم/سم³",{fill:"#1f7fa8","font-size":13.5});
-    hydro.addEventListener("pointerdown",()=>{ state.readHydro=true; ctx.msg("قراءة الهيدرومتر: الخط الأحمر عند سطح الماء يشير إلى كثافة الماء = ١٫٠٠ جم/سم³. في سائل أكثف سيطفو الهيدرومتر أعلى.","ok"); });
+    const hydroLabel=svgText(root,HX+HW/2,404,"هيدرومتر: القراءة = ١٫٠٠ جم/سم³",{fill:"#1f7fa8","font-size":13.5});
+    let hydroOff=0;
+    hydro.addEventListener("pointerdown",()=>{ state.readHydro=true; ctx.msg("قراءة الهيدرومتر: الخط الأحمر عند سطح السائل يشير إلى كثافة السائل = "+fmt(state.liq.rho,2)+" جم/سم³. في سائل أكثف يطفو الهيدرومتر أعلى، وفي سائل أقل كثافة يغوص أكثر.","ok"); });
     hydro.setAttribute("cursor","pointer");
-    /* القطعة القابلة للسحب */
+    /* ===== الميزان ===== */
+    const balG=S("g",{"data-hl":"balance"},root);
+    S("rect",{x:200,y:352,width:140,height:26,rx:6,fill:G.metal,stroke:"#4c606b","stroke-width":1.6,filter:G.soft},balG);
+    S("ellipse",{cx:270,cy:350,rx:62,ry:7,fill:"#dfe7ea",stroke:"#7b98a5","stroke-width":1.5},balG);
+    S("rect",{x:235,y:360,width:70,height:15,rx:3,fill:"#0d1c24"},balG);
+    const balText=svgText(balG,270,372,"----",{fill:"#7dffb0","font-size":12});
+    svgText(root,270,404,"الميزان — اسحب القطعة هنا للوزن",{fill:"#1f7fa8","font-size":13.5});
+    /* ===== القطعة القابلة للسحب ===== */
     const block=S("g",{"data-hl":"block"},root);
-    const bRect=S("rect",{x:-46,y:-30,width:92,height:60,rx:7,strokeWidth:2.5},block);
-    const bName=svgText(block,0,6,"",{"font-size":16,fill:"#fff"});
-    const HOME={x:236,y:210};
-    let animY=null, targetY=HOME.y, curPos={x:HOME.x,y:HOME.y};
+    const tiltG=S("g",null,block);
+    const bRect=S("rect",{x:-46,y:-30,width:92,height:60,rx:7,strokeWidth:2.5},tiltG);
+    const bName=svgText(tiltG,0,6,"",{"font-size":16,fill:"#fff"});
+    const HOME={x:270,y:240};
+    let mode="home", vy=0, tilt=0;
+    const parts=[];
+    function geom(){ const s=Math.cbrt(state.V/200); return {w:92*s,h:60*s}; }
     function paintBlock(){
+      const {w,h}=geom();
+      bRect.setAttribute("x",-w/2); bRect.setAttribute("y",-h/2);
+      bRect.setAttribute("width",w); bRect.setAttribute("height",h);
       bRect.setAttribute("fill",state.mat.color); bRect.setAttribute("stroke",state.mat.dark);
       bName.textContent=state.mat.name; bName.setAttribute("fill",state.mat.rho<1?"#4a3312":"#ffffff");
     }
     paintBlock();
+    function blockY(){ return HOME.y+drag.getPos().y; }
+    function submergedVol(){
+      const {h}=geom(); const cy=blockY();
+      const top=cy-h/2, bot=cy+h/2;
+      if(bot<=surfY) return 0;
+      if(top>=surfY) return state.V;
+      return state.V*(bot-surfY)/h;
+    }
+    function equilibriumY(){
+      const {h}=geom();
+      if(state.mat.rho>=state.liq.rho) return BOT - h/2 - 2;
+      const f=state.mat.rho/state.liq.rho;
+      return surfY + h*(f-0.5);
+    }
+    function splash(x,y,n){
+      for(let i=0;i<n;i++){
+        const c=S("circle",{cx:x+(Math.random()*50-25),cy:y,r:2+Math.random()*2.5,fill:"#dff4fb",stroke:"#7fb2c2","stroke-width":.7,"pointer-events":"none"},root);
+        parts.push({el:c,x:+c.getAttribute("cx"),y:y,vx:(Math.random()*70-35),vy:-(60+Math.random()*110),life:.7});
+      }
+      const r=S("ellipse",{cx:x,cy:surfY,rx:12,ry:3,fill:"none",stroke:"#ffffff","stroke-width":2.5,opacity:.8,"pointer-events":"none"},root);
+      parts.push({el:r,ring:true,rx:12,life:.6});
+    }
     const drag=ctx.drag(block,{base:HOME,bounds:[-190,-150,470,190],
+      onStart(){ mode="drag"; vy=0; },
       onMove(){ state.inWater=false; },
       onDrop(x,y){
         const px=HOME.x+x, py=HOME.y+y;
-        if(px>TX+10&&px<TX+TW-10&&py>SURF-40&&py<TY+TH){
-          state.dropped=true; state.inWater=true;
-          if(state.mat.rho>=2.5) state.triedMetal=true;
-          if(state.mat.rho<1){ targetY=SURF+ 60*state.mat.rho - 30 + 8; targetY=SURF - 30 + 60*state.mat.rho;
-            ctx.msg(state.mat.name+": كثافته "+fmt(state.mat.rho,2)+" جم/سم³ أقل من الماء (١) فيطفو، وينغمر منه جزء يساوي نسبة الكثافتين.","ok"); }
-          else if(state.mat.rho===1){ targetY=240; ctx.msg("كثافة القطعة تساوي كثافة الماء فتبقى معلّقة في وسطه.","info"); }
-          else { targetY=TY+TH-36; ctx.msg(state.mat.name+": كثافته "+fmt(state.mat.rho,2)+" جم/سم³ أكبر من الماء (١) فيغوص إلى القاع.","warn"); }
-          animY={from:py,to:targetY,t:0};
-        } else { drag.setPos(0,0); targetY=HOME.y; animY=null; state.inWater=false; }
+        const {h}=geom();
+        if(px>200&&px<340&&py>295&&py<360){
+          mode="balance";
+          state.weighed=true; state.inWater=false;
+          const m=state.mat.rho*state.V;
+          drag.setPos(0,(350-h/2)-HOME.y);
+          balText.textContent=fmt(m,0)+" جم";
+          ctx.msg("الميزان يقرأ: الكتلة = "+fmt(m,0)+" جم. الكثافة = "+fmt(m,0)+" ÷ "+state.V+" = "+fmt(state.mat.rho,2)+" جم/سم³.","ok");
+        } else if(px>TX+10&&px<TX+TW-10&&py>SURF0-40&&py<TY+TH){
+          state.dropped=true; state.inWater=true; mode="physics"; vy=70;
+          const f=state.mat.rho<state.liq.rho?state.mat.rho/state.liq.rho:1;
+          ctx.msg(state.mat.name+": كثافته "+fmt(state.mat.rho,2)+" جم/سم³ — "+(state.mat.rho<state.liq.rho?("يطفو، والجزء المنغمر منه "+fmt(f*100,0)+"٪ من حجمه."):state.mat.rho>state.liq.rho?"أكبر من كثافة السائل فيغوص إلى القاع.":"تساوي كثافة السائل فيبقى معلّقًا."),"info");
+        } else { drag.setPos(0,0); mode="home"; state.inWater=false; }
         report();
       }});
     drag.setPos(0,0);
-    block.setAttribute("transform","translate("+HOME.x+","+HOME.y+")");
+    let prevSub=0, repT=0;
     ctx.onTick(dt=>{
-      if(animY){ animY.t+=dt*1.6; const k=animY.t>=1?1:1-Math.pow(1-animY.t,3);
-        const y=lerp(animY.from,animY.to,k); const p=drag.getPos(); drag.setPos(p.x, y-HOME.y);
-        if(animY.t>=1) animY=null; }
+      wavePh+=dt*2.2;
+      const sub=submergedVol();
+      surfTarget=SURF0-sub*0.12;
+      surfY+=(surfTarget-surfY)*Math.min(1,dt*5);
+      waterPath.setAttribute("d", wavePath(TX+6,TX+TW-6,surfY,1.6,wavePh)+" L "+(TX+TW-6)+" "+BOT+" L "+(TX+6)+" "+BOT+" Z");
+      waterSurf.setAttribute("d", wavePath(TX+6,TX+TW-6,surfY,1.6,wavePh));
+      waterTop.setAttribute("cy",surfY);
+      /* الهيدرومتر يتبع كثافة السائل: أكثف = يطفو أعلى */
+      const hTarget=(1.00-state.liq.rho)*55;
+      hydroOff+=(hTarget-hydroOff)*Math.min(1,dt*4);
+      hydro.setAttribute("transform","translate(0,"+hydroOff.toFixed(1)+")");
+      /* فيزياء الطفو: نابض مخمّد حول وضع الاتزان */
+      if(mode==="physics"){
+        const yeq=equilibriumY();
+        const y=blockY();
+        vy+=(-90*(y-yeq)-6*vy)*dt;
+        const p=drag.getPos();
+        drag.setPos(p.x,(y+vy*dt)-HOME.y);
+        const tiltTarget=clamp(-vy*0.03,-12,12);
+        tilt+=(tiltTarget-tilt)*Math.min(1,dt*6);
+        tiltG.setAttribute("transform","rotate("+tilt.toFixed(1)+" 0 0)");
+        if(prevSub===0&&sub>0&&Math.abs(vy)>50){ const p2=drag.getPos(); splash(HOME.x+p2.x,surfY,12); }
+      } else if(mode!=="drag"){
+        tilt*=0.9; tiltG.setAttribute("transform","rotate("+tilt.toFixed(1)+" 0 0)");
+      }
+      prevSub=sub;
+      /* جسيمات الرذاذ والتموّجات */
+      for(let i=parts.length-1;i>=0;i--){ const pt=parts[i]; pt.life-=dt;
+        if(pt.ring){ pt.rx+=170*dt; pt.el.setAttribute("rx",pt.rx); pt.el.setAttribute("ry",Math.max(1,pt.rx*0.22)); pt.el.setAttribute("opacity",Math.max(0,pt.life/0.6)*0.8); }
+        else { pt.vy+=520*dt; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.el.setAttribute("cx",pt.x); pt.el.setAttribute("cy",pt.y); pt.el.setAttribute("opacity",Math.max(0,pt.life/0.7)); }
+        if(pt.life<=0||(!pt.ring&&pt.y>BOT)){ pt.el.remove(); parts.splice(i,1); } }
+      repT+=dt; if(repT>0.15){ repT=0; report(); }
     });
-    /* التحكم */
+    /* ===== التحكم ===== */
     ctx.chips(MATS.map(m=>({label:m.name,value:m})),0,(v)=>{
-      state.mat=v; state.picked=true; state.inWater=false; state.dropped=false;
-      paintBlock(); drag.setPos(0,0); animY=null; report();
-      ctx.msg("اخترت "+v.name+": الكتلة = "+fmt(v.rho*state.V,0)+" جم، الحجم = ٢٠٠ سم³، الكثافة = "+fmt(v.rho,2)+" جم/سم³. توقّع أولًا ثم اسحبها إلى الماء.","info");
+      state.mat=v; state.picked=true; state.inWater=false; state.dropped=false; state.weighed=false; state.recorded=false;
+      mode="home"; vy=0;
+      paintBlock(); drag.setPos(0,0); balText.textContent="----";
+      report();
+      ctx.msg("اخترت "+v.name+": توقّع أولًا — هل ستطفو أم تغوص؟ ضعها على الميزان لتعرف كتلتها، ثم جرّبها في الماء.","info");
     });
-    const tbl=ctx.table(["المادة","الكتلة (جم)","الحجم (سم³)","الكثافة (جم/سم³)","في الماء"]);
+    ctx.slider({label:"حجم القطعة",min:50,max:400,step:50,val:200,unit:"سم³",on:(v)=>{
+      state.V=v; state.weighed=false; balText.textContent="----";
+      paintBlock();
+      if(mode==="balance"){ const {h}=geom(); drag.setPos(0,(350-h/2)-HOME.y); }
+      report();
+    }});
+    ctx.chips(LIQS.map(l=>({label:l.name+" ("+fmt(l.rho,2)+")",value:l})),0,(v)=>{
+      state.liq=v;
+      waterPath.setAttribute("fill",v.color);
+      cylLiq.setAttribute("fill",v.color);
+      hydroLabel.textContent="هيدرومتر: القراءة = "+fmt(v.rho,2)+" جم/سم³";
+      tankLabel.textContent="خزان "+v.name+" — كثافته "+fmt(v.rho,2)+" جم/سم³";
+      ctx.msg("غيّرت السائل إلى "+v.name+" (كثافته "+fmt(v.rho,2)+" جم/سم³). لاحظ: الهيدرومتر "+(v.rho>1?"طفا أعلى":v.rho<1?"غاص أكثر":"")+"، وسلوك القطعة في الماء قد يتغير!","info");
+      report();
+    });
+    const tbl=ctx.table(["المادة","الكتلة (جم)","الحجم (سم³)","الكثافة (جم/سم³)","الجزء المنغمر %","في الماء"]);
+    const chart=ctx.chart({xLabel:"الكثافة ρ (جم/سم³)",yLabel:"الجزء المنغمر (%)",xMin:0,xMax:9,yMin:0,yMax:100,yDec:0,xDec:1,color:"#0e7c86"});
+    ctx.note("الرسم البياني: كل نقطة مادة جرّبتها. للأجسام الطافية تقع النقاط على الخط النظري: الجزء المنغمر = الكثافة × 100٪.");
     ctx.btn("تسجيل النتيجة","primary",()=>{
-      tbl.addRow([state.mat.name,fmt(state.mat.rho*state.V,0),"200",fmt(state.mat.rho,2),state.mat.rho<1?"يطفو":"يغوص"],state.mat.name);
-      ctx.msg("سُجّلت نتيجة "+state.mat.name+" في الجدول.","ok");
+      if(!state.weighed){ ctx.msg("اوزِن القطعة على الميزان أولًا لتعرف كتلتها قبل التسجيل.","warn"); return; }
+      if(!state.dropped){ ctx.msg("ضع القطعة في الماء أولًا لتعرف الجزء المنغمر.","warn"); return; }
+      const m=state.mat.rho*state.V;
+      const subF=submergedVol()/state.V;
+      tbl.addRow([state.mat.name,fmt(m,0),fmt(state.V,0),fmt(m/state.V,2),fmt(subF*100,0)+"٪",state.mat.rho<state.liq.rho?"يطفو":state.mat.rho>state.liq.rho?"يغوص":"معلّق"],state.mat.name+state.V);
+      chart.add(state.mat.rho, subF*100);
+      state.recorded=true;
+      ctx.msg("سُجّلت نتيجة "+state.mat.name+" في الجدول والرسم البياني.","ok");
     });
     function report(){
+      const m=state.mat.rho*state.V;
+      const sub=submergedVol();
+      const subF=state.V?sub/state.V:0;
       ctx.setReadings([
-        {k:"الكتلة m",v:fmt(state.mat.rho*state.V,0),u:"جم"},
-        {k:"الحجم V",v:"200",u:"سم³"},
-        {k:"الكثافة ρ = m÷V",v:fmt(state.mat.rho,2),u:"جم/سم³"},
-        {k:"كثافة الماء",v:"1.00",u:"جم/سم³"},
-        {k:"الحالة",v:state.mat.rho<1?"يطفو":state.mat.rho>1?"يغوص":"معلّق"}
+        {k:"الكتلة m",v:state.weighed?fmt(m,0):"؟",u:"جم"},
+        {k:"الحجم V",v:fmt(state.V,0),u:"سم³"},
+        {k:"الكثافة ρ = m÷V",v:state.weighed?fmt(m/state.V,2):"؟",u:"جم/سم³"},
+        {k:"كثافة السائل",v:fmt(state.liq.rho,2),u:"جم/سم³"},
+        {k:"الماء المزاح",v:fmt(sub,0),u:"سم³"},
+        {k:"ارتفاع الماء",v:fmt((SURF0-surfY)*0.106,1),u:"سم"},
+        {k:"الجزء المنغمر",v:fmt(subF*100,0),u:"٪"},
+        {k:"قوة الدفع (أرخميدس)",v:fmt(state.liq.rho*sub,0),u:"جم-ثقل"},
+        {k:"الحالة",v:!state.inWater?"في الهواء":state.mat.rho<state.liq.rho?"يطفو":state.mat.rho>state.liq.rho?"يغوص":"معلّق"}
       ]);
     }
     report();
   }
 });
+
 </script>
 <script>
 /* =====================================================================
